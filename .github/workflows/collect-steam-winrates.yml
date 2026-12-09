@@ -1,0 +1,133 @@
+name: Collect 48h Steam Winrates (MidwayWiki)
+
+on:
+  schedule:
+    # Runs every 30 minutes at off-peak :07 and :37 (unlimited free minutes on public repo)
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Collection mode (slice = 30m fresh slice; backfill = sample full 48h window)'
+        required: true
+        default: 'slice'
+        type: choice
+        options:
+          - slice
+          - backfill
+
+permissions:
+  contents: write
+
+concurrency:
+  group: midway-steam-collector
+  cancel-in-progress: false
+
+jobs:
+  collect-steam-winrates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout collector repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Restore rolling 48h cache from data branch (if present)
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git fetch --depth=1 origin data
+            if git show origin/data:steam_rolling_cache.jsonl.gz > data/steam_rolling_cache.jsonl.gz 2>/dev/null; then
+              echo "Restored existing steam_rolling_cache.jsonl.gz ($(du -h data/steam_rolling_cache.jsonl.gz | cut -f1))"
+            else
+              rm -f data/steam_rolling_cache.jsonl.gz
+              echo "No cache file in data branch yet."
+            fi
+          else
+            echo "data branch does not exist yet — will bootstrap with 48h backfill."
+          fi
+
+      - name: Fetch Steam Web API matches & compile 48h rolling winrates
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          if [ -z "$STEAM_API_KEY" ]; then
+            echo "::error::STEAM_API_KEY secret is not configured in Settings -> Secrets -> Actions."
+            exit 1
+          fi
+          MODE="${INPUT_MODE:-slice}"
+          if [ ! -f data/steam_rolling_cache.jsonl.gz ]; then
+            MODE="backfill"
+          fi
+          echo "Running Steam rolling update in mode: $MODE"
+          if [ "$MODE" = "backfill" ]; then
+            python fetch_item_winrates.py --steam-backfill --window-hours 48 --backfill-buckets 24 --backfill-pages 20 --interval 3.0
+          else
+            python fetch_item_winrates.py --steam-slice --window-hours 48 --slice-pages 180 --interval 3.0
+          fi
+
+      - name: Publish fresh JSON & cache to orphan data branch
+        run: |
+          TMP_DIR=$(mktemp -d)
+          cp web/public/data/winrates.json "$TMP_DIR/winrates.json"
+          cp web/public/data/item_winrates.json "$TMP_DIR/item_winrates.json"
+          cp data/steam_rolling_cache.jsonl.gz "$TMP_DIR/steam_rolling_cache.jsonl.gz"
+
+          cd "$TMP_DIR"
+          git init -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add winrates.json item_winrates.json steam_rolling_cache.jsonl.gz
+          git commit -m "chore(data): update 48h Steam Web API winrates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git push --force origin data
+
+      - name: Sync JSON snapshots to private wiki repo every ~2 hours (or on manual run)
+        env:
+          TARGET_REPO_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
+          TARGET_REPO: qiwiqiki/midway-of-madness-wiki
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$TARGET_REPO_TOKEN" ]; then
+            echo "::warning::TARGET_REPO_TOKEN secret is not set — skipping sync to $TARGET_REPO."
+            exit 0
+          fi
+
+          SYNC_DIR=$(mktemp -d)
+          git clone --depth=1 --branch main "https://x-access-token:${TARGET_REPO_TOKEN}@github.com/${TARGET_REPO}.git" "$SYNC_DIR"
+
+          AGE=$(python - "$SYNC_DIR" <<'PY'
+          import json, sys, time
+          from datetime import datetime
+          from pathlib import Path
+          try:
+              p = Path(sys.argv[1]) / "web" / "public" / "data" / "winrates.json"
+              ts = json.loads(p.read_text(encoding="utf-8")).get("fetched_at", "")
+              dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+              print(int(time.time() - dt.timestamp()))
+          except Exception:
+              print(999999)
+          PY
+          )
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$AGE" -ge 6600 ]; then
+            cp web/public/data/winrates.json "$SYNC_DIR/web/public/data/winrates.json"
+            cp web/public/data/item_winrates.json "$SYNC_DIR/web/public/data/item_winrates.json"
+            cd "$SYNC_DIR"
+            if git diff --quiet web/public/data/winrates.json web/public/data/item_winrates.json; then
+              echo "No JSON changes to publish to $TARGET_REPO."
+            else
+              git config user.name "github-actions[bot]"
+              git config user.email "github-actions[bot]@users.noreply.github.com"
+              git add web/public/data/winrates.json web/public/data/item_winrates.json
+              git commit -m "chore(data): sync 48h Steam Web API winrates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+              git push origin main
+              echo "Synced fresh winrates to $TARGET_REPO."
+            fi
+          else
+            echo "Skipping sync to $TARGET_REPO (target snapshot is $((AGE / 60))m old; syncs every ~2 hours)."
+          fi
