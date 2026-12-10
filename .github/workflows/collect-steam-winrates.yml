@@ -25,7 +25,7 @@ concurrency:
 jobs:
   collect-steam-winrates:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - name: Checkout collector repo
         uses: actions/checkout@v4
@@ -65,9 +65,9 @@ jobs:
           fi
           echo "Running Steam rolling update in mode: $MODE"
           if [ "$MODE" = "backfill" ]; then
-            python fetch_item_winrates.py --steam-backfill --window-hours 48 --backfill-buckets 24 --backfill-pages 20 --interval 3.0
+            python fetch_item_winrates.py --steam-backfill --window-hours 48 --backfill-buckets 16 --backfill-pages 18 --interval 3.0
           else
-            python fetch_item_winrates.py --steam-slice --window-hours 48 --slice-pages 180 --interval 3.0
+            python fetch_item_winrates.py --steam-slice --window-hours 48 --slice-pages 150 --interval 3.0
           fi
 
       - name: Publish fresh JSON & cache to orphan data branch
