@@ -51,9 +51,11 @@ FALLBACK_HERO_IDS: dict[int, str] = {
     126: "npc_dota_hero_void_spirit",
     128: "npc_dota_hero_snapfire",
     129: "npc_dota_hero_mars",
+    135: "npc_dota_hero_dawnbreaker",
     136: "npc_dota_hero_marci",
     138: "npc_dota_hero_muerta",
     145: "npc_dota_hero_kez",
+    150: "npc_dota_hero_bex",
     155: "npc_dota_hero_largo",
 }
 
