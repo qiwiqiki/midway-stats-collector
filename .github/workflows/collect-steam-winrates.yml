@@ -2,12 +2,11 @@ name: Collect 48h Steam Winrates (MidwayWiki)
 
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '11,41 * * * *'
   push:
     branches:
       - main
     paths:
-      - .github/workflows/collect-steam-winrates.yml
       - fetch_item_winrates.py
       - fetch_winrates.py
       - item_id_map.json

@@ -2,12 +2,7 @@ name: Recover stale Steam winrates
 
 on:
   schedule:
-    - cron: '23,53 * * * *'
-  push:
-    branches:
-      - main
-    paths:
-      - .github/workflows/watch-steam-winrates.yml
+    - cron: '21,51 * * * *'
 
 permissions:
   actions: write
