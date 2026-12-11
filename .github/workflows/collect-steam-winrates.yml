@@ -1,4 +1,5 @@
 name: Collect 48h Steam Winrates (MidwayWiki)
+run-name: Steam winrates (${{ inputs.source == 'cloudflare' && 'Cloudflare' || github.event_name }})
 
 on:
   schedule:
@@ -22,6 +23,17 @@ on:
         options:
           - slice
           - backfill
+      source:
+        description: 'Origin of a dispatch'
+        type: choice
+        default: manual
+        options:
+          - manual
+          - cloudflare
+      publish_now:
+        description: 'Allow the first Cloudflare collection to publish immediately'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -131,7 +143,7 @@ jobs:
         env:
           TARGET_REPO_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
           TARGET_REPO: qiwiqiki/midway-of-madness-wiki
-          EVENT_NAME: ${{ github.event_name }}
+          RATE_LIMIT_PUBLISH: ${{ github.event_name == 'schedule' || (inputs.source == 'cloudflare' && !inputs.publish_now) }}
         run: |
           SNAPSHOTS="$PWD/data/snapshots"
           if [ ! -f "$SNAPSHOTS/winrates.json" ] || [ ! -f "$SNAPSHOTS/item_winrates.json" ]; then
@@ -151,7 +163,7 @@ jobs:
               git fetch --depth=1 origin main
               git checkout -B main FETCH_HEAD
             fi
-            DECISION=$(python - "$SNAPSHOTS" "$EVENT_NAME" <<'PY_SYNC'
+            DECISION=$(python - "$SNAPSHOTS" "$RATE_LIMIT_PUBLISH" <<'PY_SYNC'
           import json
           import sys
           import time
@@ -170,7 +182,7 @@ jobs:
           current = max(timestamps, default=0)
           if candidate <= current:
               print("The wiki already has this snapshot or a newer one.")
-          elif sys.argv[2] == "schedule" and time.time() - current < 6600:
+          elif sys.argv[2] == "true" and time.time() - current < 6600:
               print("The wiki snapshot is under 110 minutes old.")
           else:
               print("publish")
