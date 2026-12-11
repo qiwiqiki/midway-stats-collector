@@ -21,9 +21,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import closing
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -159,18 +160,27 @@ def build_signature(players: list[dict[str, Any]]) -> list[tuple[int, list[int],
 
 
 class SteamPageError(RuntimeError):
-    def __init__(self, message: str, *, retry_after: float | None = None) -> None:
+    def __init__(self, message: str, *, retry_after: float | None = None, status: int | None = None) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.status = status
 
 
-def fetch_steam_page(api_key: str, sequence: int) -> list[dict[str, Any]]:
-    query = urllib.parse.urlencode({
-        "start_at_match_seq_num": sequence,
-        "matches_requested": STEAM_PAGE_SIZE,
-        "key": api_key,
-    })
-    url = f"https://api.steampowered.com/IDOTA2Match_570/GetMatchHistoryBySequenceNum/v1/?{query}"
+def steam_retry_delay(header: str) -> float:
+    try:
+        try:
+            delay = int(header)
+        except ValueError:
+            date = parsedate_to_datetime(header)
+            delay = date.timestamp() - time.time()
+        return max(15, delay)
+    except (ValueError, TypeError, OverflowError):
+        return 15
+
+
+def fetch_steam_history(method: str, params: dict[str, Any]) -> list[dict[str, Any]]:
+    query = urllib.parse.urlencode(params)
+    url = f"https://api.steampowered.com/IDOTA2Match_570/{method}/v1/?{query}"
     try:
         with urllib.request.urlopen(url, timeout=20) as response:
             result = json.load(response)["result"]
@@ -178,13 +188,54 @@ def fetch_steam_page(api_key: str, sequence: int) -> list[dict[str, Any]]:
         retry_after = None
         if error.code == 429 or 500 <= error.code < 600:
             header = error.headers.get("Retry-After", "") if error.headers else ""
-            retry_after = max(15, int(header)) if header.isdecimal() else 15
-        raise SteamPageError(f"Steam Web API returned HTTP {error.code}.", retry_after=retry_after) from None
+            retry_after = steam_retry_delay(header)
+        raise SteamPageError(
+            f"Steam Web API returned HTTP {error.code}.", retry_after=retry_after, status=error.code,
+        ) from None
     except (OSError, ValueError, KeyError, TypeError):
         raise SteamPageError("Steam Web API did not return a readable match page.", retry_after=15) from None
     if not isinstance(result, dict) or result.get("status", 1) != 1 or not isinstance(result.get("matches"), list):
-        raise RuntimeError("Steam Web API returned no usable match list.")
+        raise SteamPageError("Steam Web API returned no usable match list.", retry_after=15)
     return result["matches"]
+
+
+def fetch_steam_page(api_key: str, sequence: int) -> list[dict[str, Any]]:
+    return fetch_steam_history("GetMatchHistoryBySequenceNum", {
+        "start_at_match_seq_num": sequence,
+        "matches_requested": STEAM_PAGE_SIZE,
+        "key": api_key,
+    })
+
+
+def request_steam_with_retry(
+    request: Callable[[], list[dict[str, Any]]],
+    state: dict[str, float],
+) -> list[dict[str, Any]]:
+    for attempt in range(6):
+        now = time.monotonic()
+        available_at = max(now, state["next_request"])
+        if available_at + 20 > state.get("deadline", float("inf")):
+            raise SteamPageError("Collection paused before the next request.", retry_after=0)
+        if available_at > now:
+            time.sleep(available_at - now)
+        state["next_request"] = time.monotonic() + state["interval"]
+        try:
+            matches = request()
+        except SteamPageError as error:
+            if error.retry_after is None:
+                raise
+            delay = max(error.retry_after, min(120, 15 * (2 ** attempt)))
+            if error.status == 429:
+                state["interval"] = min(8.0, round(state["interval"] + 0.5, 2))
+            state["retry_at"] = time.time() + delay
+            state["next_request"] = time.monotonic() + delay
+            if attempt == 5:
+                raise
+            print(f"[Steam] {error} Waiting {delay:g}s, request interval {state['interval']:g}s.", flush=True)
+        else:
+            state["retry_at"] = 0
+            return matches
+    raise AssertionError("Steam retry loop exited unexpectedly.")
 
 
 def fetch_steam_page_retry(
@@ -192,45 +243,19 @@ def fetch_steam_page_retry(
     sequence: int,
     state: dict[str, float],
 ) -> list[dict[str, Any]]:
-    for attempt in range(6):
-        wait = max(0.0, state["next_request"] - time.monotonic())
-        if wait > 0:
-            time.sleep(wait)
-        state["next_request"] = time.monotonic() + state["interval"]
-        try:
-            return fetch_steam_page(api_key, sequence)
-        except SteamPageError as error:
-            if error.retry_after is None or attempt == 5:
-                raise
-            wait_s = min(120.0, max(float(error.retry_after), float(15 * (2 ** attempt))))
-            if "429" in str(error):
-                state["interval"] = min(6.0, round(state["interval"] + 0.5, 2))
-                print(
-                    f"[Steam] {error} Slowing interval to {state['interval']:g}s, retrying in {wait_s:g}s.",
-                    flush=True,
-                )
-            else:
-                print(f"[Steam] {error} Retrying in {wait_s:g}s.", flush=True)
-            state["next_request"] = time.monotonic() + wait_s
-    return []
+    return request_steam_with_retry(lambda: fetch_steam_page(api_key, sequence), state)
 
 
-def fetch_steam_latest_seq(api_key: str) -> tuple[int, int]:
-    """Return (latest_match_seq_num, approx_unix_timestamp) using GetMatchHistory (no OpenDota)."""
-    query = urllib.parse.urlencode({"matches_requested": 1, "key": api_key})
-    url = f"https://api.steampowered.com/IDOTA2Match_570/GetMatchHistory/v1/?{query}"
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(url, timeout=20) as response:
-                matches = json.load(response).get("result", {}).get("matches") or []
-            if matches:
-                m = matches[0]
-                return int(m["match_seq_num"]), int(m.get("start_time") or time.time())
-        except Exception:
-            if attempt == 3:
-                raise
-            time.sleep(5 * (attempt + 1))
-    raise RuntimeError("Steam GetMatchHistory returned no recent matches.")
+def fetch_steam_latest_seq(api_key: str, state: dict[str, float]) -> tuple[int, int]:
+    """Return Steam's latest sequence number and its match start time."""
+    matches = request_steam_with_retry(
+        lambda: fetch_steam_history("GetMatchHistory", {"matches_requested": 1, "key": api_key}),
+        state,
+    )
+    if not matches:
+        raise SteamPageError("Steam GetMatchHistory returned no recent matches.", retry_after=15)
+    match = matches[0]
+    return int(match["match_seq_num"]), int(match.get("start_time") or time.time())
 
 
 def page_end_timestamp(page: list[dict[str, Any]]) -> int:
@@ -256,8 +281,8 @@ def find_steam_seq_for_time(
     seq_per_sec = 14.0
     cur_seq = max(1, int(anchor_seq - max(0, anchor_ts - target_ts) * seq_per_sec))
     prev_seq, prev_ts = anchor_seq, anchor_ts
-    best_seq = cur_seq
-    best_diff = abs(anchor_ts - target_ts)
+    best_seq: int | None = None
+    best_diff = float("inf")
 
     for _ in range(max_probes):
         page = fetch_steam_page_retry(api_key, cur_seq, state)
@@ -268,7 +293,7 @@ def find_steam_seq_for_time(
         if not cur_ts:
             break
         diff = cur_ts - target_ts
-        if abs(diff) < best_diff:
+        if diff <= tolerance_sec and abs(diff) < best_diff:
             best_diff = abs(diff)
             best_seq = int(page[0]["match_seq_num"])
         if abs(diff) <= tolerance_sec:
@@ -284,6 +309,8 @@ def find_steam_seq_for_time(
         if step == 0:
             step = 1000 if diff > 0 else -1000
         cur_seq = max(1, cur_seq - step)
+    if best_seq is None:
+        raise SteamPageError("Could not find a Steam page before the start of the window.", retry_after=15)
     return best_seq
 
 
@@ -320,48 +347,6 @@ def save_gz_cache(path: Path, cached: dict[int, dict[str, Any]]) -> None:
         tmp_path.unlink(missing_ok=True)
 
 
-def scan_steam_pages_into_cache(
-    api_key: str,
-    start_seq: int,
-    max_pages: int,
-    cutoff_ts: int,
-    hero_id_map: dict[int, str],
-    cached: dict[int, dict[str, Any]],
-    state: dict[str, float],
-    label: str = "slice",
-) -> int:
-    seq = start_seq
-    added = 0
-    for p_idx in range(1, max_pages + 1):
-        page = fetch_steam_page_retry(api_key, seq, state)
-        if not page:
-            break
-        next_seq = max(int(m["match_seq_num"]) for m in page) + 1
-        if next_seq <= seq:
-            break
-        for raw_m in page:
-            m = compact_steam_match(raw_m)
-            if m is None:
-                continue
-            if not all(p["hero_id"] in hero_id_map for p in m["players"]):
-                continue
-            if m["start_time"] + m["duration"] < cutoff_ts:
-                continue
-            mid = m["match_id"]
-            if mid not in cached:
-                cached[mid] = m
-                added += 1
-        seq = next_seq
-        if p_idx == 1 or p_idx % 15 == 0 or p_idx == max_pages:
-            print(
-                f"[Steam/{label}] page {p_idx}/{max_pages}: +{added:,} new runs (total cached: {len(cached):,})",
-                flush=True,
-            )
-        if len(page) < STEAM_PAGE_SIZE:
-            break
-    return added
-
-
 def run_steam_rolling_job(
     api_key: str,
     gz_cache_path: Path,
@@ -372,82 +357,104 @@ def run_steam_rolling_job(
     mode: str,
     window_hours: float,
     slice_pages: int,
-    backfill_buckets: int,
-    backfill_pages: int,
     interval: float,
+    max_minutes: float,
 ) -> None:
+    progress_path = gz_cache_path.with_suffix("").with_suffix(".progress.json")
+    progress = json.loads(progress_path.read_text(encoding="utf-8")) if progress_path.exists() else {}
     cached = load_gz_cache(gz_cache_path)
-    print(f"[Steam/{mode}] Loaded {len(cached):,} cached runs from {gz_cache_path}.", flush=True)
-
-    now_ts = int(time.time())
-    cutoff_ts = now_ts - int(window_hours * 3600) if window_hours > 0 else 0
-    state = {"interval": float(interval), "next_request": 0.0}
-
-    latest_seq, latest_start_ts = fetch_steam_latest_seq(api_key)
-    latest_page = fetch_steam_page_retry(api_key, max(1, latest_seq - 200), state)
-    anchor_ts = page_end_timestamp(latest_page) or latest_start_ts or now_ts
-    anchor_seq = int(latest_page[0]["match_seq_num"]) if latest_page else latest_seq
-    print(
-        f"[Steam/{mode}] Latest anchor seq={anchor_seq} (~{datetime.fromtimestamp(anchor_ts, timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}).",
-        flush=True,
-    )
-
-    total_added = 0
+    now = time.time()
+    cutoff = int(now - window_hours * 3600) if window_hours else 0
+    retry_at = float(progress.get("retry_at", 0))
+    next_sequence = int(progress.get("next_sequence", 0))
+    last_page_end = int(progress.get("last_page_end", 0))
     if mode == "backfill":
-        step_sec = int((window_hours * 3600) / max(1, backfill_buckets))
-        for b_idx in range(backfill_buckets):
-            target_ts = now_ts - int(window_hours * 3600) + b_idx * step_sec + step_sec // 4
-            if target_ts >= anchor_ts - 180:
-                target_ts = max(cutoff_ts, anchor_ts - 600)
-            hours_ago = (now_ts - target_ts) / 3600.0
-            print(f"[Steam/backfill] Bucket {b_idx + 1}/{backfill_buckets} (~{hours_ago:.1f}h ago)...", flush=True)
-            start_seq = find_steam_seq_for_time(api_key, target_ts, anchor_seq, anchor_ts, state)
-            total_added += scan_steam_pages_into_cache(
-                api_key,
-                start_seq,
-                backfill_pages,
-                cutoff_ts,
-                hero_id_map,
-                cached,
-                state,
-                label=f"b{b_idx + 1}",
-            )
-    else:
-        # Fresh 30-minute slice: seek ~35 minutes before anchor and scan forward
-        target_ts = max(cutoff_ts, anchor_ts - 35 * 60)
-        start_seq = find_steam_seq_for_time(api_key, target_ts, anchor_seq, anchor_ts, state)
-        total_added += scan_steam_pages_into_cache(
-            api_key,
-            start_seq,
-            slice_pages,
-            cutoff_ts,
-            hero_id_map,
-            cached,
-            state,
-            label="slice",
-        )
+        next_sequence = last_page_end = 0
+    pending_snapshot = bool(progress.get("pending_snapshot", False))
 
-    if cutoff_ts > 0 and cached:
-        before_prune = len(cached)
-        cached = {
-            mid: m
-            for mid, m in cached.items()
-            if int(m.get("start_time") or 0) + int(m.get("duration") or 0) >= cutoff_ts
-        }
-        pruned = before_prune - len(cached)
-        if pruned:
-            print(f"[Steam/{mode}] Pruned {pruned:,} runs older than {window_hours:g}h.", flush=True)
+    request_state = {
+        "interval": max(interval, float(progress.get("interval", 0))),
+        "retry_at": retry_at,
+        "next_request": time.monotonic() + max(0, retry_at - now),
+        "deadline": time.monotonic() + max_minutes * 60,
+    }
+    added = pages = 0
+    print(f"[Steam] Loaded {len(cached):,} cached runs, next sequence {next_sequence or 'not set'}.", flush=True)
 
-    if not cached:
-        raise SystemExit("No complete Steam matches collected in the rolling window.")
+    def save_progress() -> None:
+        progress_path.parent.mkdir(parents=True, exist_ok=True)
+        temp_fd, temp_name = tempfile.mkstemp(dir=progress_path.parent, suffix=".json")
+        try:
+            with os.fdopen(temp_fd, "w", encoding="utf-8") as output:
+                json.dump({
+                    "next_sequence": next_sequence,
+                    "last_page_end": last_page_end,
+                    "interval": request_state["interval"],
+                    "retry_at": request_state["retry_at"],
+                    "pending_snapshot": pending_snapshot,
+                }, output)
+            Path(temp_name).replace(progress_path)
+        finally:
+            Path(temp_name).unlink(missing_ok=True)
 
-    save_gz_cache(gz_cache_path, cached)
-    payload = compile_and_save(cached, hero_id_map, item_id_map, valid_item_ids, source=STEAM_SOURCE)
-    hero_payload = compile_and_save_heroes(cached, hero_id_map, source=STEAM_SOURCE)
+    try:
+        if not next_sequence or (cutoff and last_page_end and last_page_end < cutoff - 3600):
+            latest_seq, latest_start = fetch_steam_latest_seq(api_key, request_state)
+            anchor_page = fetch_steam_page_retry(api_key, max(1, latest_seq - 200), request_state)
+            anchor_time = page_end_timestamp(anchor_page) or latest_start
+            anchor_seq = int(anchor_page[0]["match_seq_num"]) if anchor_page else latest_seq
+            if cutoff:
+                # The seek is approximate. Start before the boundary and filter records by finish time.
+                next_sequence = find_steam_seq_for_time(
+                    api_key, cutoff - 15 * 60, anchor_seq, anchor_time, request_state,
+                )
+            else:
+                next_sequence = anchor_seq
+            last_page_end = 0
+            print(f"[Steam] Beginning catch-up at sequence {next_sequence}.", flush=True)
+
+        while pages < slice_pages:
+            page = fetch_steam_page_retry(api_key, next_sequence, request_state)
+            if not page:
+                print("[Steam] Reached the latest available page.", flush=True)
+                break
+            following = max(int(match["match_seq_num"]) for match in page) + 1
+            if following <= next_sequence:
+                raise SteamPageError("Steam returned a page without advancing the sequence.", retry_after=15)
+            for raw in page:
+                match = compact_steam_match(raw)
+                if match is None or match["start_time"] + match["duration"] < cutoff:
+                    continue
+                if match["match_id"] in cached or not all(p["hero_id"] in hero_id_map for p in match["players"]):
+                    continue
+                cached[match["match_id"]] = match
+                added += 1
+            next_sequence = following
+            last_page_end = max(last_page_end, page_end_timestamp(page))
+            pages += 1
+            if pages == 1 or pages % 25 == 0:
+                print(f"[Steam] {pages} pages, +{added:,} new runs, next sequence {next_sequence}.", flush=True)
+    except SteamPageError as error:
+        if error.retry_after is None:
+            raise
+        print(f"[Steam] {error} Saving progress for the next run.", flush=True)
+    finally:
+        if added:
+            cached = {mid: match for mid, match in cached.items() if match["start_time"] + match["duration"] >= cutoff}
+            save_gz_cache(gz_cache_path, cached)
+        # Write matches first. If interrupted before updating the cursor, re-reading a page is safe.
+        pending_snapshot = pending_snapshot or bool(added)
+        save_progress()
+
+    if not pending_snapshot:
+        print(f"[Steam] {pages} pages scanned, no new eligible matches to publish.", flush=True)
+        return
+    fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    payload = compile_and_save(cached, hero_id_map, item_id_map, valid_item_ids, source=STEAM_SOURCE, fetched_at=fetched_at)
+    heroes = compile_and_save_heroes(cached, hero_id_map, source=STEAM_SOURCE, fetched_at=fetched_at)
     print(
-        f"[OK] Rolling {mode}: +{total_added:,} new -> {hero_payload['total_runs']:,} runs "
-        f"({hero_payload['window_hours']}h window, {payload['sample_builds']:,} builds). "
-        f"Saved {OUT_PATH.name}, {HERO_OUT_PATH.name}, and {gz_cache_path.name}.",
+        f"[OK] {pages} pages, +{added:,} new -> {heroes['total_runs']:,} runs, "
+        f"{payload['sample_builds']:,} builds; saved next sequence {next_sequence}.",
         flush=True,
     )
 
@@ -659,6 +666,7 @@ def compile_and_save(
     valid_item_ids: set[str],
     *,
     source: str = OPENDOTA_SOURCE,
+    fetched_at: str | None = None,
 ) -> dict[str, Any]:
     total_matches = len(cached)
     total_match_wins = sum(1 for m in cached.values() if m.get("radiant_win"))
@@ -812,7 +820,7 @@ def compile_and_save(
 
     payload = {
         "source": source,
-        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fetched_at": fetched_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sample_matches": total_matches,
         "sample_builds": total_player_builds,
         "sample_match_winrate": round(total_match_wins * 100.0 / total_matches, 2) if total_matches else 0.0,
@@ -838,6 +846,7 @@ def compile_and_save_heroes(
     hero_id_map: dict[int, str],
     *,
     source: str = STEAM_SOURCE,
+    fetched_at: str | None = None,
 ) -> dict[str, Any]:
     total_runs = len(cached)
     total_wins = 0
@@ -970,7 +979,7 @@ def compile_and_save_heroes(
     payload = {
         "source": source,
         "source_url": STEAM_SOURCE_URL,
-        "fetched_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "fetched_at": fetched_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "game_mode": 19,
         "lobby_type": 12,
         "min_duration_sec": 180,
@@ -1007,21 +1016,22 @@ def main() -> None:
     parser.add_argument("--compile-only", action="store_true", help="Recompile item_winrates.json from existing cache without fetching")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--steam", action="store_true", help="Collect inventory in batches from Steam and resume using the SQLite cache")
-    mode.add_argument("--steam-slice", action="store_true", help="Collect a fresh recent slice from Steam into a rolling .jsonl.gz cache (for scheduled runs)")
-    mode.add_argument("--steam-backfill", action="store_true", help="Sample time-sliced buckets across the last --window-hours into a rolling .jsonl.gz cache")
+    mode.add_argument("--steam-slice", action="store_true", help="Resume collecting Steam matches into the rolling cache")
+    mode.add_argument("--steam-backfill", action="store_true", help="Restart the rolling scan at the beginning of the configured window")
     mode.add_argument("--probe-steam", action="store_true", help="Compare Steam batch responses with the OpenDota cache without writing data")
     parser.add_argument("--steam-since", help="Collect runs completed since this ISO timestamp with offset (default: --window-hours before now)")
     parser.add_argument("--steam-cache", type=Path, default=STEAM_CACHE_PATH, help="Steam SQLite cache file")
     parser.add_argument("--steam-gz-cache", type=Path, default=STEAM_GZ_CACHE_PATH, help="Portable gzipped JSONL rolling cache for --steam-slice / --steam-backfill")
     parser.add_argument("--slice-pages", type=int, default=45, help="Max 100-match Steam pages per --steam-slice run (default: 45)")
-    parser.add_argument("--backfill-buckets", type=int, default=16, help="Number of evenly spaced time buckets for --steam-backfill (default: 16)")
-    parser.add_argument("--backfill-pages", type=int, default=18, help="Max 100-match Steam pages per bucket for --steam-backfill (default: 18)")
+    parser.add_argument("--max-minutes", type=float, default=24, help="Time budget for one resumable Steam collection")
     parser.add_argument("--interval", type=float, default=STEAM_PAGE_INTERVAL, help="Seconds between Steam page requests (default: 3.0)")
     parser.add_argument("--window-hours", type=float, default=STEAM_WINDOW_HOURS, help="Rolling window in hours for Steam cache & compilation (default: 48; 0 disables pruning)")
     args = parser.parse_args()
 
     if args.target is not None and args.target < 1:
         parser.error("--target must be positive")
+    if not 0.5 <= args.max_minutes <= 80 or args.slice_pages < 1 or not 1 <= args.interval <= 60 or args.window_hours < 0:
+        parser.error("Use a positive Steam page limit, an interval of 1–60 seconds and a time budget of 0.5–80 minutes.")
     if args.steam_since and (not args.steam or args.compile_only):
         parser.error("--steam-since requires Steam collection")
     since = None
@@ -1064,9 +1074,8 @@ def main() -> None:
             mode="backfill" if args.steam_backfill else "slice",
             window_hours=args.window_hours,
             slice_pages=args.slice_pages,
-            backfill_buckets=args.backfill_buckets,
-            backfill_pages=args.backfill_pages,
             interval=args.interval,
+            max_minutes=args.max_minutes,
         )
         return
 

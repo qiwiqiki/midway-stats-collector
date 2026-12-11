@@ -2,12 +2,21 @@ name: Collect 48h Steam Winrates (MidwayWiki)
 
 on:
   schedule:
-    # Runs every 30 minutes at off-peak :07 and :37 (unlimited free minutes on public repo)
-    - cron: '7,37 * * * *'
+    - cron: '13,43 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/collect-steam-winrates.yml
+      - fetch_item_winrates.py
+      - fetch_winrates.py
+      - item_id_map.json
+      - web/public/data/heroes.json
+      - web/public/data/items.json
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Collection mode (slice = 30m fresh slice; backfill = sample full 48h window)'
+        description: 'Resume catch-up, or restart the scan at the beginning of the 48h window'
         required: true
         default: 'slice'
         type: choice
@@ -25,109 +34,158 @@ concurrency:
 jobs:
   collect-steam-winrates:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 40
     steps:
-      - name: Checkout collector repo
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Restore rolling 48h cache from data branch (if present)
+      - name: Restore cache, Steam cursor and published snapshots
+        id: restore
         run: |
-          mkdir -p data
-          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
-            git fetch --depth=1 origin data
-            if git show origin/data:steam_rolling_cache.jsonl.gz > data/steam_rolling_cache.jsonl.gz 2>/dev/null; then
-              echo "Restored existing steam_rolling_cache.jsonl.gz ($(du -h data/steam_rolling_cache.jsonl.gz | cut -f1))"
-            else
-              rm -f data/steam_rolling_cache.jsonl.gz
-              echo "No cache file in data branch yet."
-            fi
-          else
-            echo "data branch does not exist yet — will bootstrap with 48h backfill."
+          mkdir -p data/snapshots
+          DATA_REF=$(git ls-remote origin refs/heads/data)
+          BASE=
+          if [ -n "$DATA_REF" ]; then
+            git fetch --depth=1 origin refs/heads/data
+            BASE=$(git rev-parse FETCH_HEAD)
+            for FILE in steam_rolling_cache.jsonl.gz steam_rolling_cache.progress.json winrates.json item_winrates.json; do
+              if git cat-file -e "$BASE:$FILE" 2>/dev/null; then
+                git show "$BASE:$FILE" > "data/snapshots/$FILE"
+              fi
+            done
+            for FILE in steam_rolling_cache.jsonl.gz steam_rolling_cache.progress.json; do
+              if [ -f "data/snapshots/$FILE" ]; then
+                cp "data/snapshots/$FILE" "data/$FILE"
+              fi
+            done
           fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch Steam Web API matches & compile 48h rolling winrates
+      - name: Collect and compile Steam winrates
+        id: collect
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           INPUT_MODE: ${{ inputs.mode }}
         run: |
           if [ -z "$STEAM_API_KEY" ]; then
-            echo "::error::STEAM_API_KEY secret is not configured in Settings -> Secrets -> Actions."
+            echo "::error::STEAM_API_KEY is missing."
             exit 1
           fi
-          MODE="${INPUT_MODE:-slice}"
-          if [ ! -f data/steam_rolling_cache.jsonl.gz ]; then
-            MODE="backfill"
+          MODE=--steam-slice
+          if [ "$INPUT_MODE" = "backfill" ]; then
+            MODE=--steam-backfill
           fi
-          echo "Running Steam rolling update in mode: $MODE"
-          if [ "$MODE" = "backfill" ]; then
-            python fetch_item_winrates.py --steam-backfill --window-hours 48 --backfill-buckets 16 --backfill-pages 18 --interval 3.0
-          else
-            python fetch_item_winrates.py --steam-slice --window-hours 48 --slice-pages 150 --interval 3.0
-          fi
+          python fetch_item_winrates.py "$MODE" --window-hours 48 --slice-pages 900 --interval 3 --max-minutes 24
 
-      - name: Publish fresh JSON & cache to orphan data branch
+      - name: Save progress and snapshots to the data branch
+        if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
+        env:
+          BASE: ${{ steps.restore.outputs.base }}
+          COLLECT_RESULT: ${{ steps.collect.outcome }}
+          COLLECTOR_TOKEN: ${{ github.token }}
         run: |
-          TMP_DIR=$(mktemp -d)
-          cp web/public/data/winrates.json "$TMP_DIR/winrates.json"
-          cp web/public/data/item_winrates.json "$TMP_DIR/item_winrates.json"
-          cp data/steam_rolling_cache.jsonl.gz "$TMP_DIR/steam_rolling_cache.jsonl.gz"
+          for FILE in steam_rolling_cache.jsonl.gz steam_rolling_cache.progress.json; do
+            if [ -f "data/$FILE" ]; then
+              cp "data/$FILE" "data/snapshots/$FILE"
+            fi
+          done
+          if [ "$COLLECT_RESULT" = "success" ] && [ -f web/public/data/winrates.json ] && [ -f web/public/data/item_winrates.json ]; then
+            cp web/public/data/{winrates,item_winrates}.json data/snapshots/
+            python - <<'PY_SAVE'
+          import json
+          from pathlib import Path
 
-          cd "$TMP_DIR"
-          git init -b data
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add winrates.json item_winrates.json steam_rolling_cache.jsonl.gz
-          git commit -m "chore(data): update 48h Steam Web API winrates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git push --force origin data
+          path = Path("data/snapshots/steam_rolling_cache.progress.json")
+          progress = json.loads(path.read_text())
+          progress["pending_snapshot"] = False
+          path.write_text(json.dumps(progress))
+          PY_SAVE
+          fi
+          SNAPSHOTS="$PWD/data/snapshots"
+          if ! compgen -G "$SNAPSHOTS/*" > /dev/null; then
+            exit 0
+          fi
+          BASE_TREE=
+          if [ -n "$BASE" ]; then
+            BASE_TREE=$(git rev-parse "$BASE^{tree}")
+          fi
+          DATA_DIR=$(mktemp -d)
+          cp "$SNAPSHOTS/"* "$DATA_DIR/"
+          git -C "$DATA_DIR" init -b data
+          git -C "$DATA_DIR" add .
+          TREE=$(git -C "$DATA_DIR" write-tree)
+          if [ "$TREE" = "$BASE_TREE" ]; then
+            echo "Cache and snapshots are already saved."
+            exit 0
+          fi
+          git -C "$DATA_DIR" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save Steam winrate cache and collection position'
+          git -C "$DATA_DIR" remote add origin "https://x-access-token:$COLLECTOR_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          git -C "$DATA_DIR" push "--force-with-lease=refs/heads/data:$BASE" origin HEAD:refs/heads/data
 
-      - name: Sync JSON snapshots to private wiki repo every ~2 hours (or on manual run)
+      - name: Publish newer winrates to the wiki
         env:
           TARGET_REPO_TOKEN: ${{ secrets.TARGET_REPO_TOKEN }}
           TARGET_REPO: qiwiqiki/midway-of-madness-wiki
           EVENT_NAME: ${{ github.event_name }}
         run: |
-          if [ -z "$TARGET_REPO_TOKEN" ]; then
-            echo "::warning::TARGET_REPO_TOKEN secret is not set — skipping sync to $TARGET_REPO."
+          SNAPSHOTS="$PWD/data/snapshots"
+          if [ ! -f "$SNAPSHOTS/winrates.json" ] || [ ! -f "$SNAPSHOTS/item_winrates.json" ]; then
+            echo "No stats snapshot available to publish."
             exit 0
+          fi
+          if [ -z "$TARGET_REPO_TOKEN" ]; then
+            echo "::error::TARGET_REPO_TOKEN is missing."
+            exit 1
           fi
 
           SYNC_DIR=$(mktemp -d)
-          git clone --depth=1 --branch main "https://x-access-token:${TARGET_REPO_TOKEN}@github.com/${TARGET_REPO}.git" "$SYNC_DIR"
-
-          AGE=$(python - "$SYNC_DIR" <<'PY'
-          import json, sys, time
+          git clone --depth=1 --branch main "https://x-access-token:$TARGET_REPO_TOKEN@github.com/$TARGET_REPO.git" "$SYNC_DIR"
+          cd "$SYNC_DIR"
+          for ATTEMPT in 1 2 3; do
+            if [ "$ATTEMPT" -gt 1 ]; then
+              git fetch --depth=1 origin main
+              git checkout -B main FETCH_HEAD
+            fi
+            DECISION=$(python - "$SNAPSHOTS" "$EVENT_NAME" <<'PY_SYNC'
+          import json
+          import sys
+          import time
           from datetime import datetime
           from pathlib import Path
-          try:
-              p = Path(sys.argv[1]) / "web" / "public" / "data" / "winrates.json"
-              ts = json.loads(p.read_text(encoding="utf-8")).get("fetched_at", "")
-              dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
-              print(int(time.time() - dt.timestamp()))
-          except Exception:
-              print(999999)
-          PY
-          )
 
-          if [ "$EVENT_NAME" = "workflow_dispatch" ] || [ "$AGE" -ge 6600 ]; then
-            cp web/public/data/winrates.json "$SYNC_DIR/web/public/data/winrates.json"
-            cp web/public/data/item_winrates.json "$SYNC_DIR/web/public/data/item_winrates.json"
-            cd "$SYNC_DIR"
-            if git diff --quiet web/public/data/winrates.json web/public/data/item_winrates.json; then
-              echo "No JSON changes to publish to $TARGET_REPO."
-            else
-              git config user.name "github-actions[bot]"
-              git config user.email "github-actions[bot]@users.noreply.github.com"
-              git add web/public/data/winrates.json web/public/data/item_winrates.json
-              git commit -m "chore(data): sync 48h Steam Web API winrates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
-              git push origin main
-              echo "Synced fresh winrates to $TARGET_REPO."
+          def snapshot_time(root, filename):
+              ts = json.loads((root / filename).read_text(encoding="utf-8"))["fetched_at"]
+              return datetime.fromisoformat(ts.replace("Z", "+00:00")).timestamp()
+
+          incoming = Path(sys.argv[1])
+          live = Path("web/public/data")
+          files = ("winrates.json", "item_winrates.json")
+          candidate = min(snapshot_time(incoming, file) for file in files)
+          timestamps = [snapshot_time(live, file) for file in files if (live / file).exists()]
+          current = max(timestamps, default=0)
+          if candidate <= current:
+              print("The wiki already has this snapshot or a newer one.")
+          elif sys.argv[2] == "schedule" and time.time() - current < 6600:
+              print("The wiki snapshot is under 110 minutes old.")
+          else:
+              print("publish")
+          PY_SYNC
+            )
+            if [ "$DECISION" != "publish" ]; then
+              echo "$DECISION"
+              exit 0
             fi
-          else
-            echo "Skipping sync to $TARGET_REPO (target snapshot is $((AGE / 60))m old; syncs every ~2 hours)."
-          fi
+
+            cp "$SNAPSHOTS/"{winrates,item_winrates}.json web/public/data/
+            git add web/public/data/winrates.json web/public/data/item_winrates.json
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "chore(data): sync 48h Steam Web API winrates ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            if git push origin main; then
+              echo "Published the newer Steam snapshots to $TARGET_REPO."
+              exit 0
+            fi
+            sleep "$ATTEMPT"
+          done
+          echo "::error::Could not publish the saved snapshots. A later run will retry."
+          exit 1
