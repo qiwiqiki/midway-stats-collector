@@ -226,7 +226,9 @@ def request_steam_with_retry(
                 raise
             delay = max(error.retry_after, min(120, 15 * (2 ** attempt)))
             if error.status == 429:
-                state["interval"] = min(8.0, round(state["interval"] + 0.5, 2))
+                interval = state["interval"]
+                state["interval"] = max(interval, min(8.0, round(interval + 0.5, 2)))
+            state["successful_requests"] = 0
             state["retry_at"] = time.time() + delay
             state["next_request"] = time.monotonic() + delay
             if attempt == 5:
@@ -234,6 +236,11 @@ def request_steam_with_retry(
             print(f"[Steam] {error} Waiting {delay:g}s, request interval {state['interval']:g}s.", flush=True)
         else:
             state["retry_at"] = 0
+            if "base_interval" in state:
+                state["successful_requests"] = state.get("successful_requests", 0) + 1
+                if state["successful_requests"] >= 100:
+                    state["interval"] = max(state["base_interval"], state["interval"] - 0.25)
+                    state["successful_requests"] = 0
             return matches
     raise AssertionError("Steam retry loop exited unexpectedly.")
 
@@ -366,20 +373,30 @@ def run_steam_rolling_job(
     now = time.time()
     cutoff = int(now - window_hours * 3600) if window_hours else 0
     retry_at = float(progress.get("retry_at", 0))
-    next_sequence = int(progress.get("next_sequence", 0))
+    cursors = {
+        "next_sequence": int(progress.get("next_sequence", 0)),
+        "recent_sequence": int(progress.get("recent_sequence", 0)),
+    }
+    repair_until = int(progress.get("repair_until", 0))
     last_page_end = int(progress.get("last_page_end", 0))
     if mode == "backfill":
-        next_sequence = last_page_end = 0
+        cursors["next_sequence"] = last_page_end = 0
+        repair_until = cursors["recent_sequence"]
     pending_snapshot = bool(progress.get("pending_snapshot", False))
 
     request_state = {
         "interval": max(interval, float(progress.get("interval", 0))),
+        "base_interval": interval,
         "retry_at": retry_at,
         "next_request": time.monotonic() + max(0, retry_at - now),
         "deadline": time.monotonic() + max_minutes * 60,
     }
     added = pages = 0
-    print(f"[Steam] Loaded {len(cached):,} cached runs, next sequence {next_sequence or 'not set'}.", flush=True)
+    print(
+        f"[Steam] Loaded {len(cached):,} cached runs, recent sequence {cursors['recent_sequence'] or 'not set'}, "
+        f"catch-up sequence {cursors['next_sequence'] or 'not set'}.",
+        flush=True,
+    )
 
     def save_progress() -> None:
         progress_path.parent.mkdir(parents=True, exist_ok=True)
@@ -387,7 +404,8 @@ def run_steam_rolling_job(
         try:
             with os.fdopen(temp_fd, "w", encoding="utf-8") as output:
                 json.dump({
-                    "next_sequence": next_sequence,
+                    **cursors,
+                    "repair_until": repair_until,
                     "last_page_end": last_page_end,
                     "interval": request_state["interval"],
                     "retry_at": request_state["retry_at"],
@@ -397,29 +415,18 @@ def run_steam_rolling_job(
         finally:
             Path(temp_name).unlink(missing_ok=True)
 
-    try:
-        if not next_sequence or (cutoff and last_page_end and last_page_end < cutoff - 3600):
-            latest_seq, latest_start = fetch_steam_latest_seq(api_key, request_state)
-            anchor_page = fetch_steam_page_retry(api_key, max(1, latest_seq - 200), request_state)
-            anchor_time = page_end_timestamp(anchor_page) or latest_start
-            anchor_seq = int(anchor_page[0]["match_seq_num"]) if anchor_page else latest_seq
-            if cutoff:
-                # The seek is approximate. Start before the boundary and filter records by finish time.
-                next_sequence = find_steam_seq_for_time(
-                    api_key, cutoff - 15 * 60, anchor_seq, anchor_time, request_state,
-                )
-            else:
-                next_sequence = anchor_seq
-            last_page_end = 0
-            print(f"[Steam] Beginning catch-up at sequence {next_sequence}.", flush=True)
-
-        while pages < slice_pages:
-            page = fetch_steam_page_retry(api_key, next_sequence, request_state)
+    def scan(cursor: str, until: int) -> None:
+        nonlocal added, pages, last_page_end
+        label = "recent" if cursor == "recent_sequence" else "catch-up"
+        print(f"[Steam] Scanning {label} pages from {cursors[cursor]} to {until}.", flush=True)
+        while pages < slice_pages and cursors[cursor] < until:
+            sequence = cursors[cursor]
+            page = fetch_steam_page_retry(api_key, sequence, request_state)
             if not page:
-                print("[Steam] Reached the latest available page.", flush=True)
+                print(f"[Steam] No {label} page available at sequence {sequence}.", flush=True)
                 break
             following = max(int(match["match_seq_num"]) for match in page) + 1
-            if following <= next_sequence:
+            if following <= sequence:
                 raise SteamPageError("Steam returned a page without advancing the sequence.", retry_after=15)
             for raw in page:
                 match = compact_steam_match(raw)
@@ -429,11 +436,37 @@ def run_steam_rolling_job(
                     continue
                 cached[match["match_id"]] = match
                 added += 1
-            next_sequence = following
-            last_page_end = max(last_page_end, page_end_timestamp(page))
+            cursors[cursor] = following
+            if cursor == "next_sequence":
+                last_page_end = max(last_page_end, page_end_timestamp(page))
             pages += 1
             if pages == 1 or pages % 25 == 0:
-                print(f"[Steam] {pages} pages, +{added:,} new runs, next sequence {next_sequence}.", flush=True)
+                print(f"[Steam] {pages} pages, +{added:,} new runs, next {label} sequence {following}.", flush=True)
+
+    try:
+        latest_seq, latest_start = fetch_steam_latest_seq(api_key, request_state)
+        anchor_page = []
+        anchor_time = latest_start
+        anchor_seq = latest_seq
+        if not cursors["recent_sequence"]:
+            anchor_page = fetch_steam_page_retry(api_key, max(1, latest_seq - 200), request_state)
+            anchor_time = page_end_timestamp(anchor_page) or latest_start
+            anchor_seq = int(anchor_page[0]["match_seq_num"]) if anchor_page else latest_seq
+            cursors["recent_sequence"] = find_steam_seq_for_time(
+                api_key, max(cutoff, anchor_time - 35 * 60), anchor_seq, anchor_time, request_state,
+            )
+            repair_until = cursors["recent_sequence"]
+        scan("recent_sequence", latest_seq + 1)
+
+        repair_sequence = cursors["next_sequence"]
+        if repair_sequence < repair_until:
+            if not repair_sequence or (cutoff and last_page_end and last_page_end < cutoff - 3600):
+                # The seek is approximate. Start before the boundary and filter records by finish time.
+                cursors["next_sequence"] = find_steam_seq_for_time(
+                    api_key, cutoff - 15 * 60, anchor_seq, anchor_time, request_state,
+                ) if cutoff else anchor_seq
+                last_page_end = 0
+            scan("next_sequence", repair_until)
     except SteamPageError as error:
         if error.retry_after is None:
             raise
@@ -454,7 +487,8 @@ def run_steam_rolling_job(
     heroes = compile_and_save_heroes(cached, hero_id_map, source=STEAM_SOURCE, fetched_at=fetched_at)
     print(
         f"[OK] {pages} pages, +{added:,} new -> {heroes['total_runs']:,} runs, "
-        f"{payload['sample_builds']:,} builds; saved next sequence {next_sequence}.",
+        f"{payload['sample_builds']:,} builds; saved recent sequence {cursors['recent_sequence']} "
+        f"and catch-up sequence {cursors['next_sequence']}.",
         flush=True,
     )
 

@@ -77,7 +77,11 @@ jobs:
           if [ "$INPUT_MODE" = "backfill" ]; then
             MODE=--steam-backfill
           fi
-          python fetch_item_winrates.py "$MODE" --window-hours 48 --slice-pages 900 --interval 3 --max-minutes 24
+          BUDGET=24
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            BUDGET=10
+          fi
+          python fetch_item_winrates.py "$MODE" --window-hours 48 --slice-pages 900 --interval 3 --max-minutes "$BUDGET"
 
       - name: Save progress and snapshots to the data branch
         if: ${{ !cancelled() && steps.restore.outcome == 'success' }}
