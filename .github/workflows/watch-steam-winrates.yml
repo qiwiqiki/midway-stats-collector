@@ -28,13 +28,16 @@ jobs:
           FRESHNESS=$(python3 - <<'PY_FRESH'
           import gzip
           import re
+          import sys
           import time
           from concurrent.futures import ThreadPoolExecutor
           from datetime import datetime
           from urllib.request import Request, urlopen
 
-          def read_timestamp(filename):
-              request = Request(f"https://midwaywiki.com/data/{filename}", headers={
+          def read_timestamp(host, filename):
+              request = Request(f"https://{host}/data/{filename}", headers={
+                  "User-Agent": "MidwayWiki freshness check",
+                  "Accept": "application/json",
                   "Accept-Encoding": "gzip",
                   "Cache-Control": "no-cache",
               })
@@ -46,10 +49,19 @@ jobs:
                   raise ValueError(f"{filename} does not contain a snapshot timestamp")
               return datetime.fromisoformat(stamp[1].decode().replace("Z", "+00:00")).timestamp()
 
-          with ThreadPoolExecutor(max_workers=2) as pool:
-              timestamps = list(pool.map(read_timestamp, ("winrates.json", "item_winrates.json")))
-          age = time.time() - min(timestamps)
-          print("stale" if age >= 150 * 60 else "fresh")
+          files = ("winrates.json", "item_winrates.json")
+          for host in ("midwaywiki.com", "midway-of-madness-wiki.pages.dev"):
+              try:
+                  with ThreadPoolExecutor(max_workers=2) as pool:
+                      timestamps = list(pool.map(lambda filename: read_timestamp(host, filename), files))
+              except (OSError, ValueError) as error:
+                  print(f"{host}: {error}", file=sys.stderr)
+              else:
+                  age = time.time() - min(timestamps)
+                  print("stale" if age >= 150 * 60 else "fresh")
+                  break
+          else:
+              sys.exit("Could not verify the age of both published Steam snapshots.")
           PY_FRESH
           )
           if [ "$FRESHNESS" != "stale" ]; then
