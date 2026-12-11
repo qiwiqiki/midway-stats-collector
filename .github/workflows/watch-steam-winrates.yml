@@ -1,0 +1,67 @@
+name: Recover stale Steam winrates
+
+on:
+  schedule:
+    - cron: '23,53 * * * *'
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/watch-steam-winrates.yml
+
+permissions:
+  actions: write
+
+concurrency:
+  group: midway-steam-watch
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Resume collection if the published stats are stale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FRESHNESS=$(python3 - <<'PY_FRESH'
+          import gzip
+          import re
+          import time
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime
+          from urllib.request import Request, urlopen
+
+          def read_timestamp(filename):
+              request = Request(f"https://midwaywiki.com/data/{filename}", headers={
+                  "Accept-Encoding": "gzip",
+                  "Cache-Control": "no-cache",
+              })
+              with urlopen(request, timeout=12) as response:
+                  stream = gzip.GzipFile(fileobj=response) if response.headers.get("Content-Encoding") == "gzip" else response
+                  prefix = stream.read(2048)
+              stamp = re.search(rb'"fetched_at"\s*:\s*"([^"]+)', prefix)
+              if not stamp:
+                  raise ValueError(f"{filename} does not contain a snapshot timestamp")
+              return datetime.fromisoformat(stamp[1].decode().replace("Z", "+00:00")).timestamp()
+
+          with ThreadPoolExecutor(max_workers=2) as pool:
+              timestamps = list(pool.map(read_timestamp, ("winrates.json", "item_winrates.json")))
+          age = time.time() - min(timestamps)
+          print("stale" if age >= 150 * 60 else "fresh")
+          PY_FRESH
+          )
+          if [ "$FRESHNESS" != "stale" ]; then
+            echo "Both published Steam snapshots are less than 150 minutes old."
+            exit 0
+          fi
+
+          RUNS=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow collect-steam-winrates.yml --limit 8 \
+            --json status,conclusion,updatedAt \
+            --jq '[.[] | select(.status != "completed" or (.conclusion == "success" and ((now - (.updatedAt | fromdateiso8601)) < 2400)))] | length')
+          if [ "$RUNS" -gt 0 ]; then
+            echo "Collection is active or finished successfully within the last 40 minutes."
+            exit 0
+          fi
+          gh workflow run collect-steam-winrates.yml --repo "$GITHUB_REPOSITORY" --ref main --field mode=slice
