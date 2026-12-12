@@ -1,0 +1,2876 @@
+{
+  "source": "Steam Web API",
+  "source_url": "https://developer.valvesoftware.com/wiki/Steam_Web_API",
+  "fetched_at": "2026-12-12T19:55:05Z",
+  "game_mode": 19,
+  "lobby_type": 12,
+  "min_duration_sec": 180,
+  "match_id_min": 9133490414,
+  "match_id_max": 9135900797,
+  "window_hours": 23.2,
+  "min_timestamp": 1796933428,
+  "max_timestamp": 1797016776,
+  "total_runs": 1029710,
+  "total_wins": 327433,
+  "baseline_winrate": 31.8,
+  "avg_win_duration": 2447,
+  "high_rank_runs": 0,
+  "high_rank_baseline_winrate": 0.0,
+  "heroes": {
+    "npc_dota_hero_sniper": {
+      "hero_id": "npc_dota_hero_sniper",
+      "dota_hero_id": 35,
+      "games": 402941,
+      "wins": 126690,
+      "winrate": 31.44,
+      "delta": -0.36,
+      "pickrate": 39.13,
+      "avg_win_duration": 2431,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 127733,
+          "wins": 49255,
+          "winrate": 38.56,
+          "synergy_delta": -0.11
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 38642,
+          "wins": 13374,
+          "winrate": 34.61,
+          "synergy_delta": 0.1
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 61056,
+          "wins": 20581,
+          "winrate": 33.71,
+          "synergy_delta": -0.44
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 12774,
+          "wins": 4288,
+          "winrate": 33.57,
+          "synergy_delta": -1.67
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 34256,
+          "wins": 11369,
+          "winrate": 33.19,
+          "synergy_delta": -0.11
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 81404,
+          "wins": 26618,
+          "winrate": 32.7,
+          "synergy_delta": 0.12
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 6991,
+          "wins": 2277,
+          "winrate": 32.57,
+          "synergy_delta": 0.32
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 55035,
+          "wins": 17733,
+          "winrate": 32.22,
+          "synergy_delta": 0.21
+        }
+      ]
+    },
+    "npc_dota_hero_legion_commander": {
+      "hero_id": "npc_dota_hero_legion_commander",
+      "dota_hero_id": 104,
+      "games": 326142,
+      "wins": 127292,
+      "winrate": 39.03,
+      "delta": 7.23,
+      "pickrate": 31.67,
+      "avg_win_duration": 2436,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 9858,
+          "wins": 4480,
+          "winrate": 45.45,
+          "synergy_delta": 2.62
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 38183,
+          "wins": 16504,
+          "winrate": 43.22,
+          "synergy_delta": 2.33
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 29447,
+          "wins": 12699,
+          "winrate": 43.12,
+          "synergy_delta": 3.52
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 31946,
+          "wins": 13590,
+          "winrate": 42.54,
+          "synergy_delta": 0.8
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 24865,
+          "wins": 10542,
+          "winrate": 42.4,
+          "synergy_delta": 0.3
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 13826,
+          "wins": 5711,
+          "winrate": 41.31,
+          "synergy_delta": 0.97
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 5626,
+          "wins": 2314,
+          "winrate": 41.13,
+          "synergy_delta": 1.29
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 54983,
+          "wins": 22460,
+          "winrate": 40.85,
+          "synergy_delta": 1.16
+        }
+      ]
+    },
+    "npc_dota_hero_gyrocopter": {
+      "hero_id": "npc_dota_hero_gyrocopter",
+      "dota_hero_id": 72,
+      "games": 292049,
+      "wins": 94104,
+      "winrate": 32.22,
+      "delta": 0.42,
+      "pickrate": 28.36,
+      "avg_win_duration": 2442,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 85870,
+          "wins": 34327,
+          "winrate": 39.98,
+          "synergy_delta": 0.53
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 8949,
+          "wins": 3184,
+          "winrate": 35.58,
+          "synergy_delta": -0.44
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 27545,
+          "wins": 9701,
+          "winrate": 35.22,
+          "synergy_delta": -0.07
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 43272,
+          "wins": 15103,
+          "winrate": 34.9,
+          "synergy_delta": -0.03
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 61498,
+          "wins": 20998,
+          "winrate": 34.14,
+          "synergy_delta": 0.78
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 14889,
+          "wins": 5081,
+          "winrate": 34.13,
+          "synergy_delta": 0.6
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 24982,
+          "wins": 8391,
+          "winrate": 33.59,
+          "synergy_delta": -0.49
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 41927,
+          "wins": 13701,
+          "winrate": 32.68,
+          "synergy_delta": -0.2
+        }
+      ]
+    },
+    "npc_dota_hero_troll_warlord": {
+      "hero_id": "npc_dota_hero_troll_warlord",
+      "dota_hero_id": 95,
+      "games": 276438,
+      "wins": 83695,
+      "winrate": 30.28,
+      "delta": -1.52,
+      "pickrate": 26.85,
+      "avg_win_duration": 2440,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 73746,
+          "wins": 28635,
+          "winrate": 38.83,
+          "synergy_delta": 1.32
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 7845,
+          "wins": 2704,
+          "winrate": 34.47,
+          "synergy_delta": 0.39
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 23053,
+          "wins": 7569,
+          "winrate": 32.83,
+          "synergy_delta": -0.52
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 35343,
+          "wins": 11449,
+          "winrate": 32.39,
+          "synergy_delta": -0.6
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 15386,
+          "wins": 4982,
+          "winrate": 32.38,
+          "synergy_delta": 0.79
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 5650,
+          "wins": 1829,
+          "winrate": 32.37,
+          "synergy_delta": 1.28
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 35977,
+          "wins": 11532,
+          "winrate": 32.05,
+          "synergy_delta": 1.2
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 27213,
+          "wins": 8659,
+          "winrate": 31.82,
+          "synergy_delta": -0.32
+        }
+      ]
+    },
+    "npc_dota_hero_lina": {
+      "hero_id": "npc_dota_hero_lina",
+      "dota_hero_id": 25,
+      "games": 264962,
+      "wins": 87281,
+      "winrate": 32.94,
+      "delta": 1.14,
+      "pickrate": 25.73,
+      "avg_win_duration": 2436,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 78261,
+          "wins": 31418,
+          "winrate": 40.15,
+          "synergy_delta": -0.02
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 25017,
+          "wins": 9151,
+          "winrate": 36.58,
+          "synergy_delta": 0.57
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 7837,
+          "wins": 2803,
+          "winrate": 35.77,
+          "synergy_delta": -0.97
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 39864,
+          "wins": 14253,
+          "winrate": 35.75,
+          "synergy_delta": 0.1
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 13247,
+          "wins": 4542,
+          "winrate": 34.29,
+          "synergy_delta": 0.04
+        },
+        {
+          "partner": "npc_dota_hero_gyrocopter",
+          "games": 61498,
+          "wins": 20998,
+          "winrate": 34.14,
+          "synergy_delta": 0.78
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 36446,
+          "wins": 12424,
+          "winrate": 34.09,
+          "synergy_delta": 0.49
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 21989,
+          "wins": 7488,
+          "winrate": 34.05,
+          "synergy_delta": -0.75
+        }
+      ]
+    },
+    "npc_dota_hero_kunkka": {
+      "hero_id": "npc_dota_hero_kunkka",
+      "dota_hero_id": 23,
+      "games": 240651,
+      "wins": 77189,
+      "winrate": 32.08,
+      "delta": 0.28,
+      "pickrate": 23.37,
+      "avg_win_duration": 2461,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 53498,
+          "wins": 21807,
+          "winrate": 40.76,
+          "synergy_delta": 1.45
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 6618,
+          "wins": 2406,
+          "winrate": 36.36,
+          "synergy_delta": 0.48
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 24093,
+          "wins": 8564,
+          "winrate": 35.55,
+          "synergy_delta": 0.76
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 17720,
+          "wins": 6162,
+          "winrate": 34.77,
+          "synergy_delta": -0.38
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 26565,
+          "wins": 9086,
+          "winrate": 34.2,
+          "synergy_delta": 0.26
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 10088,
+          "wins": 3409,
+          "winrate": 33.79,
+          "synergy_delta": 0.4
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 4218,
+          "wins": 1414,
+          "winrate": 33.52,
+          "synergy_delta": 0.63
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 20584,
+          "wins": 6887,
+          "winrate": 33.46,
+          "synergy_delta": 0.81
+        }
+      ]
+    },
+    "npc_dota_hero_axe": {
+      "hero_id": "npc_dota_hero_axe",
+      "dota_hero_id": 2,
+      "games": 207249,
+      "wins": 62776,
+      "winrate": 30.29,
+      "delta": -1.51,
+      "pickrate": 20.13,
+      "avg_win_duration": 2455,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 38716,
+          "wins": 14947,
+          "winrate": 38.61,
+          "synergy_delta": 1.09
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 14544,
+          "wins": 5108,
+          "winrate": 35.12,
+          "synergy_delta": 2.12
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 3842,
+          "wins": 1273,
+          "winrate": 33.13,
+          "synergy_delta": 2.03
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 8260,
+          "wins": 2721,
+          "winrate": 32.94,
+          "synergy_delta": 1.34
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 5907,
+          "wins": 1925,
+          "winrate": 32.59,
+          "synergy_delta": -1.5
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 14629,
+          "wins": 4758,
+          "winrate": 32.52,
+          "synergy_delta": -0.84
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 24621,
+          "wins": 7940,
+          "winrate": 32.25,
+          "synergy_delta": 0.1
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 12383,
+          "wins": 3936,
+          "winrate": 31.79,
+          "synergy_delta": 0.93
+        }
+      ]
+    },
+    "npc_dota_hero_hoodwink": {
+      "hero_id": "npc_dota_hero_hoodwink",
+      "dota_hero_id": 123,
+      "games": 194098,
+      "wins": 62998,
+      "winrate": 32.46,
+      "delta": 0.66,
+      "pickrate": 18.85,
+      "avg_win_duration": 2452,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 54983,
+          "wins": 22460,
+          "winrate": 40.85,
+          "synergy_delta": 1.16
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 5594,
+          "wins": 2074,
+          "winrate": 37.08,
+          "synergy_delta": 0.82
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 16615,
+          "wins": 5875,
+          "winrate": 35.36,
+          "synergy_delta": -0.17
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 26971,
+          "wins": 9388,
+          "winrate": 34.81,
+          "synergy_delta": -0.36
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 16660,
+          "wins": 5705,
+          "winrate": 34.24,
+          "synergy_delta": -0.08
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 36446,
+          "wins": 12424,
+          "winrate": 34.09,
+          "synergy_delta": 0.49
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 5127,
+          "wins": 1741,
+          "winrate": 33.96,
+          "synergy_delta": 1.33
+        },
+        {
+          "partner": "npc_dota_hero_crystal_maiden",
+          "games": 15149,
+          "wins": 5101,
+          "winrate": 33.67,
+          "synergy_delta": 1.38
+        }
+      ]
+    },
+    "npc_dota_hero_muerta": {
+      "hero_id": "npc_dota_hero_muerta",
+      "dota_hero_id": 138,
+      "games": 174133,
+      "wins": 52030,
+      "winrate": 29.88,
+      "delta": -1.92,
+      "pickrate": 16.91,
+      "avg_win_duration": 2409,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 52982,
+          "wins": 19638,
+          "winrate": 37.07,
+          "synergy_delta": -0.04
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 5507,
+          "wins": 1881,
+          "winrate": 34.16,
+          "synergy_delta": 0.48
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 15628,
+          "wins": 5253,
+          "winrate": 33.61,
+          "synergy_delta": 0.66
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 11003,
+          "wins": 3631,
+          "winrate": 33.0,
+          "synergy_delta": 1.81
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 25545,
+          "wins": 8280,
+          "winrate": 32.41,
+          "synergy_delta": -0.18
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 26214,
+          "wins": 8058,
+          "winrate": 30.74,
+          "synergy_delta": 0.29
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 37315,
+          "wins": 11356,
+          "winrate": 30.43,
+          "synergy_delta": 0.27
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 13635,
+          "wins": 4125,
+          "winrate": 30.25,
+          "synergy_delta": -1.49
+        }
+      ]
+    },
+    "npc_dota_hero_bex": {
+      "hero_id": "npc_dota_hero_bex",
+      "dota_hero_id": 150,
+      "games": 164205,
+      "wins": 49668,
+      "winrate": 30.25,
+      "delta": -1.55,
+      "pickrate": 15.95,
+      "avg_win_duration": 2461,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 42754,
+          "wins": 15463,
+          "winrate": 36.17,
+          "synergy_delta": -1.31
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 13700,
+          "wins": 4628,
+          "winrate": 33.78,
+          "synergy_delta": 0.46
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 22322,
+          "wins": 7357,
+          "winrate": 32.96,
+          "synergy_delta": 0.0
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 4534,
+          "wins": 1466,
+          "winrate": 32.33,
+          "synergy_delta": -1.72
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 33433,
+          "wins": 10801,
+          "winrate": 32.31,
+          "synergy_delta": 0.92
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 15678,
+          "wins": 5032,
+          "winrate": 32.1,
+          "synergy_delta": -0.01
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 2024,
+          "wins": 643,
+          "winrate": 31.77,
+          "synergy_delta": 0.71
+        },
+        {
+          "partner": "npc_dota_hero_gyrocopter",
+          "games": 40037,
+          "wins": 12587,
+          "winrate": 31.44,
+          "synergy_delta": 0.77
+        }
+      ]
+    },
+    "npc_dota_hero_shredder": {
+      "hero_id": "npc_dota_hero_shredder",
+      "dota_hero_id": 98,
+      "games": 162415,
+      "wins": 56057,
+      "winrate": 34.51,
+      "delta": 2.71,
+      "pickrate": 15.77,
+      "avg_win_duration": 2450,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 31946,
+          "wins": 13590,
+          "winrate": 42.54,
+          "synergy_delta": 0.8
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 6099,
+          "wins": 2441,
+          "winrate": 40.02,
+          "synergy_delta": 4.2
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 11640,
+          "wins": 4547,
+          "winrate": 39.06,
+          "synergy_delta": 1.48
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 4725,
+          "wins": 1831,
+          "winrate": 38.75,
+          "synergy_delta": 0.44
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 10238,
+          "wins": 3878,
+          "winrate": 37.88,
+          "synergy_delta": 2.8
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 2736,
+          "wins": 1020,
+          "winrate": 37.28,
+          "synergy_delta": 1.96
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 18647,
+          "wins": 6709,
+          "winrate": 35.98,
+          "synergy_delta": -0.39
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 39864,
+          "wins": 14253,
+          "winrate": 35.75,
+          "synergy_delta": 0.1
+        }
+      ]
+    },
+    "npc_dota_hero_mars": {
+      "hero_id": "npc_dota_hero_mars",
+      "dota_hero_id": 129,
+      "games": 153443,
+      "wins": 49664,
+      "winrate": 32.37,
+      "delta": 0.57,
+      "pickrate": 14.9,
+      "avg_win_duration": 2480,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 29447,
+          "wins": 12699,
+          "winrate": 43.12,
+          "synergy_delta": 3.52
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 10238,
+          "wins": 3878,
+          "winrate": 37.88,
+          "synergy_delta": 2.8
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 5154,
+          "wins": 1921,
+          "winrate": 37.27,
+          "synergy_delta": 1.1
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 20462,
+          "wins": 7153,
+          "winrate": 34.96,
+          "synergy_delta": 0.73
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 9609,
+          "wins": 3303,
+          "winrate": 34.37,
+          "synergy_delta": -1.07
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 20584,
+          "wins": 6887,
+          "winrate": 33.46,
+          "synergy_delta": 0.81
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 34652,
+          "wins": 11573,
+          "winrate": 33.4,
+          "synergy_delta": -0.11
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 5780,
+          "wins": 1890,
+          "winrate": 32.7,
+          "synergy_delta": -0.98
+        }
+      ]
+    },
+    "npc_dota_hero_windrunner": {
+      "hero_id": "npc_dota_hero_windrunner",
+      "dota_hero_id": 21,
+      "games": 132934,
+      "wins": 44748,
+      "winrate": 33.66,
+      "delta": 1.86,
+      "pickrate": 12.91,
+      "avg_win_duration": 2446,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 38183,
+          "wins": 16504,
+          "winrate": 43.22,
+          "synergy_delta": 2.33
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 4326,
+          "wins": 1679,
+          "winrate": 38.81,
+          "synergy_delta": 1.35
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 11329,
+          "wins": 4176,
+          "winrate": 36.86,
+          "synergy_delta": 0.13
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 18647,
+          "wins": 6709,
+          "winrate": 35.98,
+          "synergy_delta": -0.39
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 20462,
+          "wins": 7153,
+          "winrate": 34.96,
+          "synergy_delta": 0.73
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 16660,
+          "wins": 5705,
+          "winrate": 34.24,
+          "synergy_delta": -0.08
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 26565,
+          "wins": 9086,
+          "winrate": 34.2,
+          "synergy_delta": 0.26
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 6692,
+          "wins": 2283,
+          "winrate": 34.12,
+          "synergy_delta": -0.85
+        }
+      ]
+    },
+    "npc_dota_hero_crystal_maiden": {
+      "hero_id": "npc_dota_hero_crystal_maiden",
+      "dota_hero_id": 5,
+      "games": 109922,
+      "wins": 34773,
+      "winrate": 31.63,
+      "delta": -0.17,
+      "pickrate": 10.68,
+      "avg_win_duration": 2455,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 28770,
+          "wins": 10859,
+          "winrate": 37.74,
+          "synergy_delta": -1.12
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 8554,
+          "wins": 3026,
+          "winrate": 35.38,
+          "synergy_delta": 0.68
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 2766,
+          "wins": 952,
+          "winrate": 34.42,
+          "synergy_delta": 2.62
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 15302,
+          "wins": 5246,
+          "winrate": 34.28,
+          "synergy_delta": -0.06
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 15149,
+          "wins": 5101,
+          "winrate": 33.67,
+          "synergy_delta": 1.38
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 3113,
+          "wins": 1046,
+          "winrate": 33.6,
+          "synergy_delta": -1.83
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 21234,
+          "wins": 7032,
+          "winrate": 33.12,
+          "synergy_delta": 0.35
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 4234,
+          "wins": 1378,
+          "winrate": 32.55,
+          "synergy_delta": -0.39
+        }
+      ]
+    },
+    "npc_dota_hero_dark_seer": {
+      "hero_id": "npc_dota_hero_dark_seer",
+      "dota_hero_id": 55,
+      "games": 108160,
+      "wins": 37713,
+      "winrate": 34.87,
+      "delta": 3.07,
+      "pickrate": 10.5,
+      "avg_win_duration": 2470,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 24865,
+          "wins": 10542,
+          "winrate": 42.4,
+          "synergy_delta": 0.3
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 11640,
+          "wins": 4547,
+          "winrate": 39.06,
+          "synergy_delta": 1.48
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 2866,
+          "wins": 1085,
+          "winrate": 37.86,
+          "synergy_delta": -0.81
+        },
+        {
+          "partner": "npc_dota_hero_techies",
+          "games": 2007,
+          "wins": 750,
+          "winrate": 37.37,
+          "synergy_delta": 4.32
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 11329,
+          "wins": 4176,
+          "winrate": 36.86,
+          "synergy_delta": 0.13
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 25017,
+          "wins": 9151,
+          "winrate": 36.58,
+          "synergy_delta": 0.57
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 3429,
+          "wins": 1225,
+          "winrate": 35.72,
+          "synergy_delta": 0.68
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 1560,
+          "wins": 557,
+          "winrate": 35.71,
+          "synergy_delta": 0.03
+        }
+      ]
+    },
+    "npc_dota_hero_venomancer": {
+      "hero_id": "npc_dota_hero_venomancer",
+      "dota_hero_id": 40,
+      "games": 103584,
+      "wins": 31950,
+      "winrate": 30.84,
+      "delta": -0.96,
+      "pickrate": 10.06,
+      "avg_win_duration": 2455,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 28033,
+          "wins": 10468,
+          "winrate": 37.34,
+          "synergy_delta": -0.73
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 13738,
+          "wins": 4716,
+          "winrate": 34.33,
+          "synergy_delta": 0.78
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 3098,
+          "wins": 1053,
+          "winrate": 33.99,
+          "synergy_delta": -0.65
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 7663,
+          "wins": 2585,
+          "winrate": 33.73,
+          "synergy_delta": -0.18
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 10217,
+          "wins": 3359,
+          "winrate": 32.88,
+          "synergy_delta": 0.18
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 4543,
+          "wins": 1476,
+          "winrate": 32.49,
+          "synergy_delta": 0.34
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 18667,
+          "wins": 5949,
+          "winrate": 31.87,
+          "synergy_delta": -0.11
+        },
+        {
+          "partner": "npc_dota_hero_crystal_maiden",
+          "games": 5761,
+          "wins": 1827,
+          "winrate": 31.71,
+          "synergy_delta": 1.04
+        }
+      ]
+    },
+    "npc_dota_hero_spirit_breaker": {
+      "hero_id": "npc_dota_hero_spirit_breaker",
+      "dota_hero_id": 71,
+      "games": 84282,
+      "wins": 18344,
+      "winrate": 21.77,
+      "delta": -10.03,
+      "pickrate": 8.19,
+      "avg_win_duration": 2486,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 17334,
+          "wins": 4863,
+          "winrate": 28.05,
+          "synergy_delta": -0.95
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 2419,
+          "wins": 600,
+          "winrate": 24.8,
+          "synergy_delta": -0.77
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 5823,
+          "wins": 1418,
+          "winrate": 24.35,
+          "synergy_delta": -0.49
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 8159,
+          "wins": 1965,
+          "winrate": 24.08,
+          "synergy_delta": -0.4
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 9911,
+          "wins": 2309,
+          "winrate": 23.3,
+          "synergy_delta": -0.33
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 17490,
+          "wins": 3987,
+          "winrate": 22.8,
+          "synergy_delta": -0.11
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 13034,
+          "wins": 2957,
+          "winrate": 22.69,
+          "synergy_delta": 0.26
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 2786,
+          "wins": 624,
+          "winrate": 22.4,
+          "synergy_delta": 0.46
+        }
+      ]
+    },
+    "npc_dota_hero_invoker": {
+      "hero_id": "npc_dota_hero_invoker",
+      "dota_hero_id": 74,
+      "games": 79616,
+      "wins": 20098,
+      "winrate": 25.24,
+      "delta": -6.56,
+      "pickrate": 7.73,
+      "avg_win_duration": 2459,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 19067,
+          "wins": 5986,
+          "winrate": 31.39,
+          "synergy_delta": -1.08
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 2426,
+          "wins": 712,
+          "winrate": 29.35,
+          "synergy_delta": 0.31
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 5976,
+          "wins": 1732,
+          "winrate": 28.98,
+          "synergy_delta": 0.67
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 10167,
+          "wins": 2821,
+          "winrate": 27.75,
+          "synergy_delta": -0.2
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 8022,
+          "wins": 2115,
+          "winrate": 26.36,
+          "synergy_delta": -0.74
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 12916,
+          "wins": 3376,
+          "winrate": 26.14,
+          "synergy_delta": -0.24
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 10413,
+          "wins": 2716,
+          "winrate": 26.08,
+          "synergy_delta": 0.27
+        },
+        {
+          "partner": "npc_dota_hero_gyrocopter",
+          "games": 16813,
+          "wins": 4335,
+          "winrate": 25.78,
+          "synergy_delta": 0.12
+        }
+      ]
+    },
+    "npc_dota_hero_void_spirit": {
+      "hero_id": "npc_dota_hero_void_spirit",
+      "dota_hero_id": 126,
+      "games": 78758,
+      "wins": 22109,
+      "winrate": 28.07,
+      "delta": -3.73,
+      "pickrate": 7.65,
+      "avg_win_duration": 2478,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 18577,
+          "wins": 6688,
+          "winrate": 36.0,
+          "synergy_delta": 0.7
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 5550,
+          "wins": 1672,
+          "winrate": 30.13,
+          "synergy_delta": -1.01
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 9320,
+          "wins": 2786,
+          "winrate": 29.89,
+          "synergy_delta": -0.89
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 2176,
+          "wins": 650,
+          "winrate": 29.87,
+          "synergy_delta": -2.0
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 3480,
+          "wins": 1036,
+          "winrate": 29.77,
+          "synergy_delta": 0.39
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 8539,
+          "wins": 2531,
+          "winrate": 29.64,
+          "synergy_delta": -0.29
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 1324,
+          "wins": 388,
+          "winrate": 29.31,
+          "synergy_delta": 0.43
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 11686,
+          "wins": 3402,
+          "winrate": 29.11,
+          "synergy_delta": 0.38
+        }
+      ]
+    },
+    "npc_dota_hero_ursa": {
+      "hero_id": "npc_dota_hero_ursa",
+      "dota_hero_id": 70,
+      "games": 72754,
+      "wins": 18513,
+      "winrate": 25.45,
+      "delta": -6.35,
+      "pickrate": 7.07,
+      "avg_win_duration": 2424,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 16500,
+          "wins": 5390,
+          "winrate": 32.67,
+          "synergy_delta": -0.01
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1948,
+          "wins": 583,
+          "winrate": 29.93,
+          "synergy_delta": 0.68
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 5722,
+          "wins": 1645,
+          "winrate": 28.75,
+          "synergy_delta": 0.23
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 8271,
+          "wins": 2375,
+          "winrate": 28.71,
+          "synergy_delta": 0.55
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 7704,
+          "wins": 2120,
+          "winrate": 27.52,
+          "synergy_delta": 0.21
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 3563,
+          "wins": 933,
+          "winrate": 26.19,
+          "synergy_delta": -0.57
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 2486,
+          "wins": 651,
+          "winrate": 26.19,
+          "synergy_delta": 0.57
+        },
+        {
+          "partner": "npc_dota_hero_crystal_maiden",
+          "games": 6514,
+          "wins": 1699,
+          "winrate": 26.08,
+          "synergy_delta": 0.8
+        }
+      ]
+    },
+    "npc_dota_hero_snapfire": {
+      "hero_id": "npc_dota_hero_snapfire",
+      "dota_hero_id": 128,
+      "games": 69811,
+      "wins": 21322,
+      "winrate": 30.54,
+      "delta": -1.26,
+      "pickrate": 6.78,
+      "avg_win_duration": 2440,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 18984,
+          "wins": 7425,
+          "winrate": 39.11,
+          "synergy_delta": 1.34
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 2143,
+          "wins": 764,
+          "winrate": 35.65,
+          "synergy_delta": 1.31
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 9160,
+          "wins": 3034,
+          "winrate": 33.12,
+          "synergy_delta": -0.13
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 5505,
+          "wins": 1813,
+          "winrate": 32.93,
+          "synergy_delta": -0.68
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 2012,
+          "wins": 652,
+          "winrate": 32.41,
+          "synergy_delta": 1.7
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 9853,
+          "wins": 3188,
+          "winrate": 32.36,
+          "synergy_delta": 1.25
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 6209,
+          "wins": 1994,
+          "winrate": 32.11,
+          "synergy_delta": -0.29
+        },
+        {
+          "partner": "npc_dota_hero_keeper_of_the_light",
+          "games": 1956,
+          "wins": 624,
+          "winrate": 31.9,
+          "synergy_delta": 2.95
+        }
+      ]
+    },
+    "npc_dota_hero_largo": {
+      "hero_id": "npc_dota_hero_largo",
+      "dota_hero_id": 155,
+      "games": 63075,
+      "wins": 20883,
+      "winrate": 33.11,
+      "delta": 1.31,
+      "pickrate": 6.13,
+      "avg_win_duration": 2481,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 13826,
+          "wins": 5711,
+          "winrate": 41.31,
+          "synergy_delta": 0.97
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 6099,
+          "wins": 2441,
+          "winrate": 40.02,
+          "synergy_delta": 4.2
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1797,
+          "wins": 658,
+          "winrate": 36.62,
+          "synergy_delta": -0.29
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 3884,
+          "wins": 1351,
+          "winrate": 34.78,
+          "synergy_delta": -1.4
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 13247,
+          "wins": 4542,
+          "winrate": 34.29,
+          "synergy_delta": 0.04
+        },
+        {
+          "partner": "npc_dota_hero_gyrocopter",
+          "games": 14889,
+          "wins": 5081,
+          "winrate": 34.13,
+          "synergy_delta": 0.6
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 6692,
+          "wins": 2283,
+          "winrate": 34.12,
+          "synergy_delta": -0.85
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 10088,
+          "wins": 3409,
+          "winrate": 33.79,
+          "synergy_delta": 0.4
+        }
+      ]
+    },
+    "npc_dota_hero_dawnbreaker": {
+      "hero_id": "npc_dota_hero_dawnbreaker",
+      "dota_hero_id": 135,
+      "games": 62735,
+      "wins": 18298,
+      "winrate": 29.17,
+      "delta": -2.63,
+      "pickrate": 6.09,
+      "avg_win_duration": 2462,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 11261,
+          "wins": 4356,
+          "winrate": 38.68,
+          "synergy_delta": 2.28
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 4774,
+          "wins": 1604,
+          "winrate": 33.6,
+          "synergy_delta": 1.72
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1867,
+          "wins": 592,
+          "winrate": 31.71,
+          "synergy_delta": -1.26
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 1430,
+          "wins": 451,
+          "winrate": 31.54,
+          "synergy_delta": 1.56
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 4068,
+          "wins": 1264,
+          "winrate": 31.07,
+          "synergy_delta": -1.17
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 8012,
+          "wins": 2456,
+          "winrate": 30.65,
+          "synergy_delta": -0.38
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 8451,
+          "wins": 2548,
+          "winrate": 30.15,
+          "synergy_delta": 0.7
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 13594,
+          "wins": 4066,
+          "winrate": 29.91,
+          "synergy_delta": -0.4
+        }
+      ]
+    },
+    "npc_dota_hero_dazzle": {
+      "hero_id": "npc_dota_hero_dazzle",
+      "dota_hero_id": 50,
+      "games": 45974,
+      "wins": 13489,
+      "winrate": 29.34,
+      "delta": -2.46,
+      "pickrate": 4.46,
+      "avg_win_duration": 2480,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 11367,
+          "wins": 4396,
+          "winrate": 38.67,
+          "synergy_delta": 2.1
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1452,
+          "wins": 516,
+          "winrate": 35.54,
+          "synergy_delta": 2.4
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 3153,
+          "wins": 1071,
+          "winrate": 33.97,
+          "synergy_delta": 1.56
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 5577,
+          "wins": 1759,
+          "winrate": 31.54,
+          "synergy_delta": -0.51
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 6373,
+          "wins": 1901,
+          "winrate": 29.83,
+          "synergy_delta": -0.17
+        },
+        {
+          "partner": "npc_dota_hero_gyrocopter",
+          "games": 9841,
+          "wins": 2935,
+          "winrate": 29.82,
+          "synergy_delta": 0.06
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 4880,
+          "wins": 1451,
+          "winrate": 29.73,
+          "synergy_delta": -1.47
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 8282,
+          "wins": 2433,
+          "winrate": 29.38,
+          "synergy_delta": -0.24
+        }
+      ]
+    },
+    "npc_dota_hero_mirana": {
+      "hero_id": "npc_dota_hero_mirana",
+      "dota_hero_id": 9,
+      "games": 41711,
+      "wins": 13335,
+      "winrate": 31.97,
+      "delta": 0.17,
+      "pickrate": 4.05,
+      "avg_win_duration": 2395,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 11721,
+          "wins": 4726,
+          "winrate": 40.32,
+          "synergy_delta": 1.12
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1345,
+          "wins": 498,
+          "winrate": 37.03,
+          "synergy_delta": 1.26
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 3429,
+          "wins": 1225,
+          "winrate": 35.72,
+          "synergy_delta": 0.68
+        },
+        {
+          "partner": "npc_dota_hero_crystal_maiden",
+          "games": 2766,
+          "wins": 952,
+          "winrate": 34.42,
+          "synergy_delta": 2.62
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 5127,
+          "wins": 1741,
+          "winrate": 33.96,
+          "synergy_delta": 1.33
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 3888,
+          "wins": 1290,
+          "winrate": 33.18,
+          "synergy_delta": -0.65
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 5457,
+          "wins": 1809,
+          "winrate": 33.15,
+          "synergy_delta": -1.53
+        },
+        {
+          "partner": "npc_dota_hero_kez",
+          "games": 1288,
+          "wins": 420,
+          "winrate": 32.61,
+          "synergy_delta": 2.77
+        }
+      ]
+    },
+    "npc_dota_hero_arc_warden": {
+      "hero_id": "npc_dota_hero_arc_warden",
+      "dota_hero_id": 113,
+      "games": 40519,
+      "wins": 12013,
+      "winrate": 29.65,
+      "delta": -2.15,
+      "pickrate": 3.93,
+      "avg_win_duration": 2409,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 9957,
+          "wins": 3837,
+          "winrate": 38.54,
+          "synergy_delta": 1.66
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1260,
+          "wins": 428,
+          "winrate": 33.97,
+          "synergy_delta": 0.52
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 3187,
+          "wins": 1073,
+          "winrate": 33.67,
+          "synergy_delta": 0.95
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 2395,
+          "wins": 784,
+          "winrate": 32.73,
+          "synergy_delta": 1.77
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 5204,
+          "wins": 1687,
+          "winrate": 32.42,
+          "synergy_delta": 0.06
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 7726,
+          "wins": 2404,
+          "winrate": 31.12,
+          "synergy_delta": 1.19
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 3661,
+          "wins": 1123,
+          "winrate": 30.67,
+          "synergy_delta": -0.84
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 1174,
+          "wins": 359,
+          "winrate": 30.58,
+          "synergy_delta": 0.76
+        }
+      ]
+    },
+    "npc_dota_hero_marci": {
+      "hero_id": "npc_dota_hero_marci",
+      "dota_hero_id": 136,
+      "games": 40407,
+      "wins": 14383,
+      "winrate": 35.6,
+      "delta": 3.8,
+      "pickrate": 3.92,
+      "avg_win_duration": 2440,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 9858,
+          "wins": 4480,
+          "winrate": 45.45,
+          "synergy_delta": 2.62
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 687,
+          "wins": 277,
+          "winrate": 40.32,
+          "synergy_delta": 3.91
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 4326,
+          "wins": 1679,
+          "winrate": 38.81,
+          "synergy_delta": 1.35
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 4725,
+          "wins": 1831,
+          "winrate": 38.75,
+          "synergy_delta": 0.44
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 2866,
+          "wins": 1085,
+          "winrate": 37.86,
+          "synergy_delta": -0.81
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 5154,
+          "wins": 1921,
+          "winrate": 37.27,
+          "synergy_delta": 1.1
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 5594,
+          "wins": 2074,
+          "winrate": 37.08,
+          "synergy_delta": 0.82
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 1345,
+          "wins": 498,
+          "winrate": 37.03,
+          "synergy_delta": 1.26
+        }
+      ]
+    },
+    "npc_dota_hero_kez": {
+      "hero_id": "npc_dota_hero_kez",
+      "dota_hero_id": 145,
+      "games": 38644,
+      "wins": 11464,
+      "winrate": 29.67,
+      "delta": -2.13,
+      "pickrate": 3.75,
+      "avg_win_duration": 2428,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 9364,
+          "wins": 3554,
+          "winrate": 37.95,
+          "synergy_delta": 1.05
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1062,
+          "wins": 385,
+          "winrate": 36.25,
+          "synergy_delta": 2.78
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 3142,
+          "wins": 1044,
+          "winrate": 33.23,
+          "synergy_delta": 0.49
+        },
+        {
+          "partner": "npc_dota_hero_mirana",
+          "games": 1288,
+          "wins": 420,
+          "winrate": 32.61,
+          "synergy_delta": 2.77
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 5298,
+          "wins": 1691,
+          "winrate": 31.92,
+          "synergy_delta": 1.68
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 3698,
+          "wins": 1168,
+          "winrate": 31.58,
+          "synergy_delta": 0.05
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 4949,
+          "wins": 1559,
+          "winrate": 31.5,
+          "synergy_delta": -0.88
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 2063,
+          "wins": 626,
+          "winrate": 30.34,
+          "synergy_delta": -0.64
+        }
+      ]
+    },
+    "npc_dota_hero_keeper_of_the_light": {
+      "hero_id": "npc_dota_hero_keeper_of_the_light",
+      "dota_hero_id": 90,
+      "games": 37096,
+      "wins": 11206,
+      "winrate": 30.21,
+      "delta": -1.59,
+      "pickrate": 3.6,
+      "avg_win_duration": 2483,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 8604,
+          "wins": 3194,
+          "winrate": 37.12,
+          "synergy_delta": -0.32
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 1131,
+          "wins": 400,
+          "winrate": 35.37,
+          "synergy_delta": 1.36
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 4598,
+          "wins": 1587,
+          "winrate": 34.52,
+          "synergy_delta": 1.6
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 2399,
+          "wins": 789,
+          "winrate": 32.89,
+          "synergy_delta": -0.39
+        },
+        {
+          "partner": "npc_dota_hero_oracle",
+          "games": 470,
+          "wins": 151,
+          "winrate": 32.13,
+          "synergy_delta": 1.11
+        },
+        {
+          "partner": "npc_dota_hero_snapfire",
+          "games": 1956,
+          "wins": 624,
+          "winrate": 31.9,
+          "synergy_delta": 2.95
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 1742,
+          "wins": 543,
+          "winrate": 31.17,
+          "synergy_delta": -0.35
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 6224,
+          "wins": 1936,
+          "winrate": 31.11,
+          "synergy_delta": -0.24
+        }
+      ]
+    },
+    "npc_dota_hero_techies": {
+      "hero_id": "npc_dota_hero_techies",
+      "dota_hero_id": 105,
+      "games": 26664,
+      "wins": 7993,
+      "winrate": 29.98,
+      "delta": -1.82,
+      "pickrate": 2.59,
+      "avg_win_duration": 2449,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 2007,
+          "wins": 750,
+          "winrate": 37.37,
+          "synergy_delta": 4.32
+        },
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 6593,
+          "wins": 2344,
+          "winrate": 35.55,
+          "synergy_delta": -1.66
+        },
+        {
+          "partner": "npc_dota_hero_largo",
+          "games": 1052,
+          "wins": 343,
+          "winrate": 32.6,
+          "synergy_delta": 1.31
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 2642,
+          "wins": 856,
+          "winrate": 32.4,
+          "synergy_delta": 0.56
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 803,
+          "wins": 260,
+          "winrate": 32.38,
+          "synergy_delta": -1.4
+        },
+        {
+          "partner": "npc_dota_hero_mars",
+          "games": 3431,
+          "wins": 1099,
+          "winrate": 32.03,
+          "synergy_delta": 1.48
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 3528,
+          "wins": 1124,
+          "winrate": 31.86,
+          "synergy_delta": -0.83
+        },
+        {
+          "partner": "npc_dota_hero_lina",
+          "games": 4753,
+          "wins": 1465,
+          "winrate": 30.82,
+          "synergy_delta": -0.3
+        }
+      ]
+    },
+    "npc_dota_hero_oracle": {
+      "hero_id": "npc_dota_hero_oracle",
+      "dota_hero_id": 111,
+      "games": 23468,
+      "wins": 7654,
+      "winrate": 32.61,
+      "delta": 0.81,
+      "pickrate": 2.28,
+      "avg_win_duration": 2499,
+      "high_rank_games": 0,
+      "high_rank_winrate": null,
+      "high_rank_delta": null,
+      "synergies": [
+        {
+          "partner": "npc_dota_hero_legion_commander",
+          "games": 5626,
+          "wins": 2314,
+          "winrate": 41.13,
+          "synergy_delta": 1.29
+        },
+        {
+          "partner": "npc_dota_hero_marci",
+          "games": 687,
+          "wins": 277,
+          "winrate": 40.32,
+          "synergy_delta": 3.91
+        },
+        {
+          "partner": "npc_dota_hero_shredder",
+          "games": 2736,
+          "wins": 1020,
+          "winrate": 37.28,
+          "synergy_delta": 1.96
+        },
+        {
+          "partner": "npc_dota_hero_dark_seer",
+          "games": 1560,
+          "wins": 557,
+          "winrate": 35.71,
+          "synergy_delta": 0.03
+        },
+        {
+          "partner": "npc_dota_hero_windrunner",
+          "games": 2581,
+          "wins": 879,
+          "winrate": 34.06,
+          "synergy_delta": -0.41
+        },
+        {
+          "partner": "npc_dota_hero_kunkka",
+          "games": 4218,
+          "wins": 1414,
+          "winrate": 33.52,
+          "synergy_delta": 0.63
+        },
+        {
+          "partner": "npc_dota_hero_hoodwink",
+          "games": 3303,
+          "wins": 1100,
+          "winrate": 33.3,
+          "synergy_delta": 0.03
+        },
+        {
+          "partner": "npc_dota_hero_axe",
+          "games": 3842,
+          "wins": 1273,
+          "winrate": 33.13,
+          "synergy_delta": 2.03
+        }
+      ]
+    }
+  },
+  "top_comps": [
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_mars"
+      ],
+      "games": 48,
+      "wins": 32,
+      "winrate": 66.67,
+      "delta": 34.87,
+      "avg_win_duration": 2469
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_largo",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 46,
+      "wins": 30,
+      "winrate": 65.22,
+      "delta": 33.42,
+      "avg_win_duration": 2524
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_dark_seer",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 52,
+      "wins": 33,
+      "winrate": 63.46,
+      "delta": 31.66,
+      "avg_win_duration": 2525
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_dark_seer",
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_void_spirit"
+      ],
+      "games": 42,
+      "wins": 26,
+      "winrate": 61.9,
+      "delta": 30.1,
+      "avg_win_duration": 2586
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_troll_warlord",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 69,
+      "wins": 42,
+      "winrate": 60.87,
+      "delta": 29.07,
+      "avg_win_duration": 2401
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 72,
+      "wins": 43,
+      "winrate": 59.72,
+      "delta": 27.92,
+      "avg_win_duration": 2396
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_dazzle",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 47,
+      "wins": 28,
+      "winrate": 59.57,
+      "delta": 27.77,
+      "avg_win_duration": 2495
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_largo",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_venomancer"
+      ],
+      "games": 76,
+      "wins": 45,
+      "winrate": 59.21,
+      "delta": 27.41,
+      "avg_win_duration": 2465
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 85,
+      "wins": 50,
+      "winrate": 58.82,
+      "delta": 27.02,
+      "avg_win_duration": 2500
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 132,
+      "wins": 77,
+      "winrate": 58.33,
+      "delta": 26.53,
+      "avg_win_duration": 2461
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_dazzle",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 76,
+      "wins": 44,
+      "winrate": 57.89,
+      "delta": 26.09,
+      "avg_win_duration": 2464
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_largo",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_shredder"
+      ],
+      "games": 71,
+      "wins": 41,
+      "winrate": 57.75,
+      "delta": 25.95,
+      "avg_win_duration": 2466
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 47,
+      "wins": 27,
+      "winrate": 57.45,
+      "delta": 25.65,
+      "avg_win_duration": 2444
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_dark_seer",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_muerta",
+        "npc_dota_hero_shredder"
+      ],
+      "games": 61,
+      "wins": 35,
+      "winrate": 57.38,
+      "delta": 25.58,
+      "avg_win_duration": 2424
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 63,
+      "wins": 36,
+      "winrate": 57.14,
+      "delta": 25.34,
+      "avg_win_duration": 2473
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_muerta",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 51,
+      "wins": 29,
+      "winrate": 56.86,
+      "delta": 25.06,
+      "avg_win_duration": 2367
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_techies",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 44,
+      "wins": 25,
+      "winrate": 56.82,
+      "delta": 25.02,
+      "avg_win_duration": 2467
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_marci",
+        "npc_dota_hero_shredder"
+      ],
+      "games": 44,
+      "wins": 25,
+      "winrate": 56.82,
+      "delta": 25.02,
+      "avg_win_duration": 2489
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_arc_warden",
+        "npc_dota_hero_dark_seer",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander"
+      ],
+      "games": 53,
+      "wins": 30,
+      "winrate": 56.6,
+      "delta": 24.8,
+      "avg_win_duration": 2372
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_marci"
+      ],
+      "games": 92,
+      "wins": 52,
+      "winrate": 56.52,
+      "delta": 24.72,
+      "avg_win_duration": 2420
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_dazzle",
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander"
+      ],
+      "games": 69,
+      "wins": 39,
+      "winrate": 56.52,
+      "delta": 24.72,
+      "avg_win_duration": 2520
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_arc_warden",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 46,
+      "wins": 26,
+      "winrate": 56.52,
+      "delta": 24.72,
+      "avg_win_duration": 2364
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_largo",
+        "npc_dota_hero_muerta",
+        "npc_dota_hero_shredder"
+      ],
+      "games": 62,
+      "wins": 35,
+      "winrate": 56.45,
+      "delta": 24.65,
+      "avg_win_duration": 2479
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_mirana",
+        "npc_dota_hero_windrunner"
+      ],
+      "games": 57,
+      "wins": 32,
+      "winrate": 56.14,
+      "delta": 24.34,
+      "avg_win_duration": 2397
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_arc_warden",
+        "npc_dota_hero_dark_seer",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina"
+      ],
+      "games": 41,
+      "wins": 23,
+      "winrate": 56.1,
+      "delta": 24.3,
+      "avg_win_duration": 2490
+    }
+  ],
+  "popular_comps": [
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 2462,
+      "wins": 1003,
+      "winrate": 40.74,
+      "delta": 8.94,
+      "avg_win_duration": 2423
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 2414,
+      "wins": 1014,
+      "winrate": 42.0,
+      "delta": 10.2,
+      "avg_win_duration": 2427
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 2141,
+      "wins": 885,
+      "winrate": 41.34,
+      "delta": 9.54,
+      "avg_win_duration": 2369
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 2071,
+      "wins": 770,
+      "winrate": 37.18,
+      "delta": 5.38,
+      "avg_win_duration": 2392
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 2068,
+      "wins": 768,
+      "winrate": 37.14,
+      "delta": 5.34,
+      "avg_win_duration": 2389
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 2019,
+      "wins": 810,
+      "winrate": 40.12,
+      "delta": 8.32,
+      "avg_win_duration": 2417
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1899,
+      "wins": 704,
+      "winrate": 37.07,
+      "delta": 5.27,
+      "avg_win_duration": 2437
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1683,
+      "wins": 697,
+      "winrate": 41.41,
+      "delta": 9.61,
+      "avg_win_duration": 2424
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina"
+      ],
+      "games": 1624,
+      "wins": 718,
+      "winrate": 44.21,
+      "delta": 12.41,
+      "avg_win_duration": 2445
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_shredder",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1589,
+      "wins": 696,
+      "winrate": 43.8,
+      "delta": 12.0,
+      "avg_win_duration": 2407
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1524,
+      "wins": 642,
+      "winrate": 42.13,
+      "delta": 10.33,
+      "avg_win_duration": 2430
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_shredder",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1505,
+      "wins": 652,
+      "winrate": 43.32,
+      "delta": 11.52,
+      "avg_win_duration": 2417
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_bex",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1479,
+      "wins": 566,
+      "winrate": 38.27,
+      "delta": 6.47,
+      "avg_win_duration": 2420
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_bex",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1433,
+      "wins": 508,
+      "winrate": 35.45,
+      "delta": 3.65,
+      "avg_win_duration": 2413
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1414,
+      "wins": 355,
+      "winrate": 25.11,
+      "delta": -6.69,
+      "avg_win_duration": 2412
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1400,
+      "wins": 537,
+      "winrate": 38.36,
+      "delta": 6.56,
+      "avg_win_duration": 2424
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_mars",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1340,
+      "wins": 592,
+      "winrate": 44.18,
+      "delta": 12.38,
+      "avg_win_duration": 2433
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1325,
+      "wins": 548,
+      "winrate": 41.36,
+      "delta": 9.56,
+      "avg_win_duration": 2395
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1321,
+      "wins": 434,
+      "winrate": 32.85,
+      "delta": 1.05,
+      "avg_win_duration": 2411
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1316,
+      "wins": 402,
+      "winrate": 30.55,
+      "delta": -1.25,
+      "avg_win_duration": 2402
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1312,
+      "wins": 409,
+      "winrate": 31.17,
+      "delta": -0.63,
+      "avg_win_duration": 2444
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1308,
+      "wins": 384,
+      "winrate": 29.36,
+      "delta": -2.44,
+      "avg_win_duration": 2405
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_bex",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_lina",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1308,
+      "wins": 500,
+      "winrate": 38.23,
+      "delta": 6.43,
+      "avg_win_duration": 2425
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_hoodwink",
+        "npc_dota_hero_legion_commander",
+        "npc_dota_hero_sniper",
+        "npc_dota_hero_troll_warlord"
+      ],
+      "games": 1302,
+      "wins": 512,
+      "winrate": 39.32,
+      "delta": 7.52,
+      "avg_win_duration": 2402
+    },
+    {
+      "heroes": [
+        "npc_dota_hero_axe",
+        "npc_dota_hero_gyrocopter",
+        "npc_dota_hero_kunkka",
+        "npc_dota_hero_sniper"
+      ],
+      "games": 1273,
+      "wins": 422,
+      "winrate": 33.15,
+      "delta": 1.35,
+      "avg_win_duration": 2463
+    }
+  ]
+}
