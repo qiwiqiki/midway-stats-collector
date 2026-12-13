@@ -92,7 +92,7 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" = "push" ]; then
             BUDGET=10
           fi
-          python fetch_item_winrates.py "$MODE" --window-hours 48 --slice-pages 900 --interval 3 --max-minutes "$BUDGET"
+          python fetch_item_winrates.py "$MODE" --window-hours 48 --slice-pages 1200 --interval 1.5 --max-minutes "$BUDGET"
 
       - name: Save progress and snapshots to the data branch
         if: ${{ !cancelled() && steps.restore.outcome == 'success' }}

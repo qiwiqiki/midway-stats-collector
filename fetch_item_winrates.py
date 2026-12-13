@@ -850,6 +850,7 @@ def compile_and_save(
             },
             "top_relics": relics_list[:8],
             "top_items": normals_list[:12],
+            "item_stats": relics_list + normals_list,
         }
 
     payload = {
@@ -982,6 +983,7 @@ def compile_and_save_heroes(
             "high_rank_winrate": None,
             "high_rank_delta": None,
             "synergies": synergies[:8],
+            "teammate_stats": synergies,
         }
 
     def fmt_comp(heroes_tuple: tuple[str, ...], stats: list[int]) -> dict[str, Any]:
