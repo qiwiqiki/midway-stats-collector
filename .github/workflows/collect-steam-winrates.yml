@@ -2,8 +2,6 @@ name: Collect 48h Steam Winrates (MidwayWiki)
 run-name: Steam winrates (${{ inputs.source == 'cloudflare' && 'Cloudflare' || github.event_name }})
 
 on:
-  schedule:
-    - cron: '11,41 * * * *'
   push:
     branches:
       - main
